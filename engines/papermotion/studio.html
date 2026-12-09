@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Animation Studio • Mobile</title>
+<style>
+@font-face{font-family:Montserrat;src:url(/fonts/Montserrat-VF.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#10131b;color:#edf0f7}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding: max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+header{margin-bottom:18px}h1{font-size:clamp(23px,5vw,36px);margin:0}p{color:#aab4c8;margin:6px 0 12px}.panel{padding:16px;border:1px solid #343b4b;border-radius:16px;background:#1a2030;margin-bottom:12px}
+#screen{background:#080a10;border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center}canvas{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button,select{min-height:44px;background:#303b54;border:1px solid #52627d;border-radius:10px;padding:8px 12px;color:inherit;font:inherit}button:disabled,select:disabled{opacity:.45}button.primary{background:#566ae1;border-color:#8795ff}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #b2c2ff;outline-offset:3px}
+select#scene{width:100%;margin-bottom:12px}input[type=range]{width:100%;height:34px;accent-color:#9aa9ff}#status{min-height:1.5em;color:#aab4c8}#status.error{color:#ffb6b6}output{font-variant-numeric:tabular-nums}a{color:#b4c3ff}label{display:block}small{color:#aab4c8}
+</style>
+</head>
+<body><main>
+<header><h1>AI Animation Studio</h1><p>Мобильная режиссёрская • PaperMotion</p></header>
+<section class="panel">
+<label for="scene">Сцена</label><select id="scene" disabled></select>
+<div id="screen"><canvas id="stage" width="1920" height="1080" aria-label="Предпросмотр анимации"></canvas></div>
+<div class="controls">
+<button id="play" class="primary" disabled>▶ Воспроизвести</button><button id="restart" disabled>Сначала</button><button id="prev" disabled>−1 кадр</button><button id="next" disabled>+1 кадр</button>
+</div>
+<label for="timeline">Временная шкала <output id="time">0.00 с</output></label><input id="timeline" type="range" min="0" max="0" value="0" disabled>
+<div class="controls"><label>Скорость <select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><label>Цвет предпросмотра <select id="look"><option value="none">Оригинал</option><option value="contrast(1.12) saturate(1.25)">Кино</option><option value="sepia(.25) saturate(1.15)">Тёплый</option><option value="saturate(.6) contrast(1.1)">Холодный</option></select></label></div>
+<div class="controls"><button id="still" disabled>Сохранить PNG</button><a id="video" href="#" hidden>Открыть MP4, если уже отрендерен</a></div>
+<small>Цветовые фильтры меняют только экранный предпросмотр. PNG сохраняет исходный кадр. Предпросмотр без звука.</small>
+<div id="status" role="status" aria-live="polite">Загрузка движка…</div>
+</section>
+<section class="panel"><h2>Рендеринг</h2><p>Готовое видео создаётся на сервере существующим движком. Интерфейс не запускает платные API.</p><code id="command"></code><div class="controls"><button id="copy" disabled>Копировать команду</button></div><small>В терминале из папки engines/papermotion. Для установки зависимостей см. MOBILE-STUDIO.md.</small></section>
+</main>
+<script type="module">
+import { EXAMPLES } from './examples/catalog.ts';
+const el=id=>document.getElementById(id);
+const scene=el('scene'), timeline=el('timeline'), status=el('status');
+let canvas=el('stage'), stage=null, make=null, frame=0, playing=false, raf=0, origin=0, start=0, generation=0;
+const labels={hello:'Рассвет',showcase:'Путешествие',plane:'Бумажный самолёт',plane25d:'Самолёт • 2.5D',ubc:'Кампус',ubc25d:'Кампус • 2.5D',diorama:'Бумажный город',diorama_three:'Город • WebGL',tutorial:'Обучение',smoke:'Тест'};
+const buttons=['play','restart','prev','next','timeline','still','copy'];
+function message(s,error=false){status.textContent=s;status.classList.toggle('error',error)}
+function enabled(ok){for(const id of buttons)el(id).disabled=!ok}
+function pause(){playing=false;cancelAnimationFrame(raf);el('play').textContent='▶ Воспроизвести'}
+function update(){timeline.value=String(frame);el('time').textContent=(frame/stage.fps).toFixed(2)+' / '+(stage.frames/stage.fps).toFixed(2)+' с · '+(frame+1)+'/'+stage.frames}
+function fresh(){const next=document.createElement('canvas');next.id='stage';next.setAttribute('aria-label','Предпросмотр анимации');next.style.filter=el('look').value;const nextStage=make(next);canvas.replaceWith(next);canvas=next;stage=nextStage}
+function seek(n){if(!stage)return;n=Math.max(0,Math.min(stage.frames-1,Math.floor(n)));if(n<frame)fresh();stage.renderFrame(n);frame=n;update()}
+function safeSeek(n){try{seek(n)}catch(e){pause();message(String(e),true)}}
+function tick(now){if(!playing)return;try{const n=Math.min(stage.frames-1,start+Math.floor((now-origin)*stage.fps*Number(el('speed').value)/1000));if(n!==frame)seek(n);if(frame===stage.frames-1){pause();return}raf=requestAnimationFrame(tick)}catch(e){pause();message(String(e),true)}}
+function play(){if(!stage)return;if(playing){pause();return}if(frame===stage.frames-1)seek(0);playing=true;start=frame;origin=performance.now();el('play').textContent='⏸ Пауза';raf=requestAnimationFrame(tick)}
+async function load(name){const token=++generation;pause();enabled(false);scene.disabled=true;el('video').hidden=true;stage=null;message('Загрузка сцены…');try{const factory=await EXAMPLES[name]();await Promise.all(['300 64px Montserrat','800 64px Montserrat'].map(f=>document.fonts.load(f)));if(token!==generation)return;make=c=>factory(c,new URLSearchParams());fresh();frame=0;timeline.max=String(stage.frames-1);stage.renderFrame(0);update();el('command').textContent='corepack pnpm render '+name;el('video').href='./out/'+encodeURIComponent(name)+'.mp4';el('video').hidden=false;enabled(true);message(stage.width+' × '+stage.height+' · '+stage.fps+' FPS');}catch(e){if(token===generation)message('Ошибка сцены: '+String(e),true)}finally{if(token===generation)scene.disabled=false}}
+for(const name of Object.keys(EXAMPLES)){if(!/^[a-zA-Z0-9_-]+$/.test(name))continue;scene.add(new Option(labels[name]||name,name))}
+scene.value=EXAMPLES.showcase?'showcase':scene.options[0]?.value;
+scene.addEventListener('change',()=>load(scene.value));
+el('play').onclick=()=>{try{play()}catch(e){message(String(e),true)}};el('restart').onclick=()=>{pause();safeSeek(0)};el('prev').onclick=()=>{pause();safeSeek(frame-1)};el('next').onclick=()=>{pause();safeSeek(frame+1)};
+timeline.oninput=()=>{pause();safeSeek(Number(timeline.value))};
+el('speed').onchange=()=>{if(playing){start=frame;origin=performance.now()}};
+el('look').onchange=()=>{canvas.style.filter=el('look').value};
+el('still').onclick=()=>{pause();canvas.toBlob(blob=>{if(!blob){message('Не удалось создать PNG',true);return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=scene.value+'-'+frame+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)},'image/png')};
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('command').textContent);message('Команда скопирована')}catch{message('Скопируйте команду вручную')}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+load(scene.value);
+</script>
+</body></html>
