@@ -134,7 +134,7 @@ export class AdultSitcomScene extends Stage{
  protected draw(_t:number,frame:number):void{
  const t=frame/30,c=this.ctx;c.save();c.scale(2,2);c.lineJoin='round';c.lineCap='round';
  const igor=(t>=2&&t<5)||(t>=8&&t<10.5),max=t>=5&&t<8;
- if(igor||max){const z=1.62,x=igor?625:265,y=igor?260:300;c.translate(480,270);c.scale(z,z);c.translate(-x,-y);}
+ if(igor||max){const z=1.62,x=igor?625:300,y=igor?260:300;c.translate(480,270);c.scale(z,z);c.translate(-x,-y);}
  room(c,t);maxActor(c,t);igorActor(c,t);foreground(c);c.restore();
  c.save();c.scale(2,2);
  const d=dialogue.find(v=>talk(t,v.a,v.b));if(d){c.font='600 25px Arial, sans-serif';c.textAlign='center';const w=c.measureText(d.text).width+44;box(c,480-w/2,478,w,47,8,'rgba(22,22,32,.87)','');c.fillStyle='#fff7e7';c.fillText(d.text,480,509);}
