@@ -1,0 +1,1605 @@
+<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Сан-Лагуна — аниматик</title><style>body{margin:0;background:#111a29;color:#fff;font:15px Arial,sans-serif;display:flex;flex-direction:column;align-items:center}#screen{width:min(100vw,56.25vh);aspect-ratio:9/16}#screen svg{width:100%;height:100%;display:block}#controls{width:min(90vw,540px);display:flex;gap:8px;align-items:center;margin:8px}button{border:0;border-radius:8px;padding:10px;background:#67dec9;color:#162438;font-weight:bold}input{flex:1;min-width:40px}small{padding:8px;color:#c3d6e0}</style><div id="screen"></div><div id="controls"><button id="play">▶</button><input id="seek" type="range" min="0" max="120" step="0.033" value="0"><span id="clock">0:00</span></div><small>Сан-Лагуна • предварительная анимация без звука</small><script>const DEFS="<defs xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><linearGradient id=\"sky\" x2=\"0%\" y2=\"100%\" x1=\"0%\" y1=\"0%\"><stop stop-color=\"#50c8ed\"/><stop offset=\"1\" stop-color=\"#fff1c4\"/></linearGradient><linearGradient id=\"sunset\" x2=\"0%\" y2=\"100%\" x1=\"0%\" y1=\"0%\"><stop stop-color=\"#687bb8\"/><stop offset=\".53\" stop-color=\"#ec9b98\"/><stop offset=\"1\" stop-color=\"#ffd49b\"/></linearGradient><g id=\"lena\"><g stroke=\"#202538\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"319\" rx=\"65\" ry=\"8\" fill=\"#182238\" opacity=\".15\" stroke=\"none\"/>\n<path d=\"M69 94Q52 66 66 35Q82 5 113 18Q145 21 148 61L143 111 123 126 78 117Z\" fill=\"#39283d\"/>\n<path d=\"M82 187L109 188 104 247 88 303 68 303 78 241Z\" fill=\"#d68b66\"/><path d=\"M109 188L136 183 133 244 147 302 127 306 109 247Z\" fill=\"#edac7d\"/>\n<path d=\"M69 297L89 298 89 310 66 320 49 316 52 307Z M126 300L147 296 151 308 170 314 165 321 129 319Z\" fill=\"#f5d9ad\"/><path d=\"M56 306L83 311M133 308L157 312\" fill=\"none\" stroke=\"#e46c59\" stroke-width=\"5\"/>\n<path d=\"M77 164Q106 158 135 166L141 198 114 206 103 187 97 206 68 199Z\" fill=\"#334d72\"/><path d=\"M70 182L138 179M110 170L109 189\" fill=\"none\" stroke=\"#6b91a6\" stroke-width=\"2\"/><path d=\"M73 198L96 204M116 203L139 197\" fill=\"none\" stroke=\"#ebd8b8\"/>\n<path d=\"M87 102L118 100 131 149 130 170Q104 181 77 165L79 143Z\" fill=\"#edac7d\"/>\n<path d=\"M82 107Q101 119 121 106L138 123 131 148Q103 159 78 147L68 120Z\" fill=\"#27b8a5\"/><g fill=\"none\" stroke=\"#135b68\" stroke-width=\"2\"><path d=\"M89 145L94 127M94 127L85 122M94 127L103 122M94 127L94 119M119 146L115 130M115 130L106 125M115 130L125 124M115 130L117 120\"/></g>\n<path d=\"M70 119Q59 119 56 135L45 162 65 177 79 168 65 157 83 133\" fill=\"#edac7d\"/><path d=\"M131 120Q143 116 147 130L156 150 174 135 184 147 158 170Q147 174 140 161L126 139\" fill=\"#edac7d\"/>\n<g transform=\"translate(176 133) rotate(22)\"><path d=\"M-10 -25H10L12 10Q0 16 -12 10Z\" fill=\"#a8d7dc\"/><path d=\"M-9 -32H9L12 -25H-12Z\" fill=\"#e9f4e9\"/><path d=\"M-5 -23L-6 7\" stroke=\"#fff\" stroke-width=\"3\"/></g><ellipse cx=\"177\" cy=\"139\" rx=\"9\" ry=\"6\" fill=\"#edac7d\"/>\n<path d=\"M91 91L90 109Q101 119 114 105L114 88Z\" fill=\"#d68b66\"/>\n<path d=\"M72 50Q84 25 111 31Q137 33 137 60L132 83Q122 103 101 103Q77 100 71 77Z\" fill=\"#edac7d\"/><path d=\"M72 61Q65 49 71 37Q83 14 112 22Q139 26 142 47Q117 48 104 39Q95 55 72 61Z\" fill=\"#39283d\"/><path d=\"M75 48Q62 65 75 96L65 105Q48 74 64 41\" fill=\"#39283d\"/>\n<path d=\"M79 62Q88 56 97 61M111 59Q122 55 129 61\" fill=\"none\" stroke-width=\"4\"/><path d=\"M81 68Q90 62 99 68Q90 77 81 68M111 67Q121 60 130 66Q123 76 111 67\" fill=\"#fff4da\" stroke-width=\"1.7\"/><ellipse cx=\"93\" cy=\"68\" rx=\"3\" ry=\"4\" fill=\"#202538\"/><ellipse cx=\"123\" cy=\"67\" rx=\"3\" ry=\"4\" fill=\"#202538\"/><path d=\"M105 67L102 79 109 80M94 88Q108 94 120 84\" fill=\"none\" stroke=\"#863f48\" stroke-width=\"2.5\"/><circle cx=\"72\" cy=\"81\" r=\"5\" fill=\"#f9c45d\"/>\n<g transform=\"translate(134 40)\" stroke=\"#9f444b\" stroke-width=\"1.4\" fill=\"#ff786c\"><ellipse cy=\"-7\" rx=\"5\" ry=\"8\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(72)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(144)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(216)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(288)\"/><circle r=\"4\" fill=\"#ffda74\"/></g></g></g><g id=\"rico\"><g stroke=\"#202538\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"319\" rx=\"64\" ry=\"8\" fill=\"#182238\" opacity=\".15\" stroke=\"none\"/>\n<path d=\"M68 184L132 184 138 247 127 303 105 303 105 245 96 219 85 249 83 304 61 304 59 245Z\" fill=\"#354c66\"/><path d=\"M75 200L74 245 70 284M120 210L123 247 117 285\" stroke=\"#59748a\" fill=\"none\" stroke-width=\"2\"/><path d=\"M60 295L83 295 88 310 78 318 39 318 39 309Z M105 296L128 296 135 308 158 311 156 319 104 318Z\" fill=\"#34313c\"/>\n<path d=\"M73 107L119 104 143 122 135 163 134 194Q99 208 66 190L66 159 52 126Z\" fill=\"#4c6982\"/><path d=\"M87 106L91 126 108 126 116 105M100 128L100 192M75 145L93 145 93 164 75 164Z\" fill=\"none\" stroke=\"#263c52\" stroke-width=\"3\"/><path d=\"M73 173Q86 162 96 179L91 189 72 186Z M112 139L127 137 131 150 120 155Z\" fill=\"#313e48\" stroke=\"none\"/><path d=\"M57 124L42 149 48 189 61 187 61 153 77 138M140 123L155 153 147 190 134 184 137 155 124 139\" fill=\"#d49b72\"/><path d=\"M53 125L65 111 80 125 70 148 48 138Z M125 110L142 119 151 139 132 147 120 130Z\" fill=\"#4c6982\"/>\n<path d=\"M69 187H133\" stroke=\"#1e2b3a\" stroke-width=\"8\"/><rect x=\"93\" y=\"181\" width=\"15\" height=\"12\" rx=\"2\" fill=\"#b5b4ac\"/><path d=\"M127 173L142 204 136 208 121 179 114 176 113 165 120 170 126 162 130 170Z\" fill=\"#b6c8c9\" stroke-width=\"2\"/>\n<path d=\"M87 90L86 109 101 121 116 106 115 86\" fill=\"#b77858\"/><path d=\"M70 45Q76 20 102 23Q132 24 134 52L130 82 114 101 91 103 73 83Z\" fill=\"#d49b72\"/>\n<path d=\"M70 48L68 36 83 22 114 20 136 38 134 54 118 42 79 51Z\" fill=\"#332d32\"/><path d=\"M65 47Q95 32 137 42L137 53Q100 43 67 59Z\" fill=\"#d75850\"/><path d=\"M70 52L53 64 59 47 44 43 67 43\" fill=\"#d75850\"/>\n<path d=\"M79 64L96 67M110 66L126 62\" fill=\"none\" stroke-width=\"4\"/><path d=\"M80 71H96Q88 79 80 71M111 70H127Q120 78 111 70\" fill=\"#f9efd6\" stroke-width=\"1.5\"/><circle cx=\"90\" cy=\"72\" r=\"2.8\" fill=\"#252538\"/><circle cx=\"120\" cy=\"71\" r=\"2.8\" fill=\"#252538\"/><path d=\"M105 68L100 81 108 82M91 91L116 88\" fill=\"none\" stroke-width=\"2\"/><path d=\"M77 83Q91 104 114 98L128 82 121 100 94 109 81 99Z\" fill=\"#795b4e\" stroke=\"none\"/></g></g><g id=\"vince\"><g stroke=\"#202538\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"319\" rx=\"64\" ry=\"8\" fill=\"#182238\" opacity=\".15\" stroke=\"none\"/><path d=\"M68 181H135L128 247 135 305 111 305 100 235 85 303 61 303 65 236Z\" fill=\"#f0d9b6\"/><path d=\"M60 298H85L87 313 47 318 36 313 40 306Z M110 299H135L139 309 159 312 157 319 110 317Z\" fill=\"#51394a\"/><path d=\"M75 105L120 105 148 125 136 174 142 194 64 194 67 160 52 126Z\" fill=\"#fff0cb\"/><path d=\"M87 107L101 142 116 107 130 130 112 145 122 158 102 187 84 158 92 144 72 132Z\" fill=\"#dfc5a5\"/><path d=\"M90 105L101 140 114 105\" fill=\"#bc536c\"/><path d=\"M90 113Q101 137 116 113\" fill=\"none\" stroke=\"#d7a348\" stroke-width=\"5\"/><path d=\"M55 126L39 167 60 184 72 170 57 161 78 134M145 127L161 154 173 134 186 146 168 177 151 177 129 140\" fill=\"#f5e1bc\"/><ellipse cx=\"178\" cy=\"139\" rx=\"10\" ry=\"9\" fill=\"#d99a68\"/><path d=\"M88 91V108L101 117 116 105V88\" fill=\"#bd805b\"/><path d=\"M70 47Q79 23 107 25Q137 28 137 58L130 86Q114 105 94 101L73 82Z\" fill=\"#d99a68\"/><path d=\"M67 52L66 34Q82 10 126 19L142 35 135 54 123 38 92 43Z\" fill=\"#302b3e\"/><path d=\"M76 59L99 58 99 72 79 73Z M110 58L135 55 133 70 111 72Z\" fill=\"#9d507a\" stroke-width=\"2.5\"/><path d=\"M99 62L110 61M105 66L101 80 110 80M92 88Q106 96 122 85\" fill=\"none\" stroke-width=\"2.4\"/></g></g><g id=\"sheriff\"><g stroke=\"#202538\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"319\" rx=\"66\" ry=\"8\" fill=\"#182238\" opacity=\".15\" stroke=\"none\"/><path d=\"M67 186H135L139 244 134 304H110L100 234 88 305H63L60 245Z\" fill=\"#53566b\"/><path d=\"M63 295H88L91 310 80 320 40 319 41 309Z M110 296H135L139 306 159 313 157 320H109Z\" fill=\"#293344\"/><path d=\"M72 103L127 103 151 122 139 159 139 197 61 197 62 157 50 124Z\" fill=\"#c4a572\"/><path d=\"M86 105L101 125 115 105M101 127V190M71 145H92V160H71Z M111 145H133V160H111Z\" fill=\"none\" stroke=\"#8e765d\" stroke-width=\"2\"/><path d=\"M122 126L125 132 132 133 127 138 128 145 122 141 116 145 117 138 112 133 119 132Z\" fill=\"#f8d36e\" stroke-width=\"1.3\"/><path d=\"M56 132L45 173 68 188 76 173 62 167 75 145M145 130L157 174 133 188 126 173 139 167 128 143\" fill=\"#c4a572\"/><ellipse cx=\"71\" cy=\"178\" rx=\"9\" ry=\"10\" fill=\"#b77b59\"/><ellipse cx=\"132\" cy=\"179\" rx=\"9\" ry=\"10\" fill=\"#b77b59\"/><path d=\"M63 190H139\" stroke=\"#333847\" stroke-width=\"9\"/><rect x=\"92\" y=\"184\" width=\"17\" height=\"13\" rx=\"2\" fill=\"#c8c5a8\"/><path d=\"M88 89V109L101 118 115 107V88\" fill=\"#986347\"/><path d=\"M70 42Q96 22 130 44L135 64 125 88 108 101 87 98 72 79Z\" fill=\"#b77b59\"/><path d=\"M71 59L98 59 96 75 75 73Z M108 59L135 58 131 74 110 75Z\" fill=\"#263847\"/><path d=\"M98 64H108M80 62L91 63M113 62L125 63\" fill=\"none\" stroke=\"#7692a0\" stroke-width=\"2\"/><path d=\"M104 69L100 80 110 81M86 87Q97 78 103 84Q113 78 126 87L121 93 104 88 91 93Z\" fill=\"#493738\" stroke-width=\"1.6\"/><path d=\"M45 48Q54 41 71 39L78 15Q100 5 123 17L132 39Q152 40 160 49Q100 62 45 48Z\" fill=\"#a68b62\"/><path d=\"M73 35Q100 44 132 35L134 41Q103 49 70 42Z\" fill=\"#685445\" stroke-width=\"1.5\"/></g></g><g id=\"palm\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M0 166Q15 86 8 0\" fill=\"none\" stroke=\"#72594e\" stroke-width=\"12\"/><path d=\"M8 3Q-24 -28 -55 -8Q-21 -10 8 3Q-45 0 -62 35Q-20 13 8 3Q-8 -35 5 -51Q20 -25 8 3Q35 -36 66 -21Q37 -8 8 3Q47 -2 70 32Q39 13 8 3Q26 15 24 52Q13 23 8 3Z\" fill=\"#176d72\" stroke=\"#164c5d\" stroke-width=\"2\"/></g></g><g id=\"car\"><g stroke=\"#202538\" stroke-width=\"3\" stroke-linejoin=\"round\"><ellipse cx=\"105\" cy=\"91\" rx=\"100\" ry=\"11\" fill=\"#1e2840\" opacity=\".25\" stroke=\"none\"/><path d=\"M9 55L35 48 62 15Q95 3 132 13L168 46 198 54 207 72 198 85H10L3 71Z\" fill=\"#f47c48\"/><path d=\"M44 47L70 20 103 18 105 46Z M113 18L132 21 158 46H114Z\" fill=\"#2e5775\"/><path d=\"M70 21L84 21 58 46H48Z\" fill=\"#88c9d0\" stroke=\"none\"/><path d=\"M9 57L196 57 204 70 4 70Z\" fill=\"#ffac59\" stroke=\"none\"/><path d=\"M10 68L33 69M174 68L199 67\" stroke=\"#fff0ae\" stroke-width=\"5\"/><path d=\"M98 50L97 76M110 51L122 51\" fill=\"none\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"81\" r=\"20\" fill=\"#232b40\"/><circle cx=\"45\" cy=\"81\" r=\"10\" fill=\"#99a9b5\"/><circle cx=\"166\" cy=\"81\" r=\"20\" fill=\"#232b40\"/><circle cx=\"166\" cy=\"81\" r=\"10\" fill=\"#99a9b5\"/></g></g><clipPath id=\"clip0\"><rect width=\"360\" height=\"420\" rx=\"12\"/></clipPath><clipPath id=\"clip1\"><rect width=\"360\" height=\"420\" rx=\"12\"/></clipPath><clipPath id=\"clip2\"><rect width=\"360\" height=\"420\" rx=\"12\"/></clipPath><clipPath id=\"clip3\"><rect width=\"360\" height=\"420\" rx=\"12\"/></clipPath><g id=\"lenam30\"><g stroke=\"#202538\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"319\" rx=\"65\" ry=\"8\" fill=\"#182238\" opacity=\".15\" stroke=\"none\"/>\n<path d=\"M69 94Q52 66 66 35Q82 5 113 18Q145 21 148 61L143 111 123 126 78 117Z\" fill=\"#39283d\"/>\n<path d=\"M82 187L109 188 104 247 88 303 68 303 78 241Z\" fill=\"#d68b66\"/><path d=\"M109 188L136 183 133 244 147 302 127 306 109 247Z\" fill=\"#edac7d\"/>\n<path d=\"M69 297L89 298 89 310 66 320 49 316 52 307Z M126 300L147 296 151 308 170 314 165 321 129 319Z\" fill=\"#f5d9ad\"/><path d=\"M56 306L83 311M133 308L157 312\" fill=\"none\" stroke=\"#e46c59\" stroke-width=\"5\"/>\n<path d=\"M77 164Q106 158 135 166L141 198 114 206 103 187 97 206 68 199Z\" fill=\"#334d72\"/><path d=\"M70 182L138 179M110 170L109 189\" fill=\"none\" stroke=\"#6b91a6\" stroke-width=\"2\"/><path d=\"M73 198L96 204M116 203L139 197\" fill=\"none\" stroke=\"#ebd8b8\"/>\n<path d=\"M87 102L118 100 131 149 130 170Q104 181 77 165L79 143Z\" fill=\"#edac7d\"/>\n<path d=\"M82 107Q101 119 121 106L138 123 131 148Q103 159 78 147L68 120Z\" fill=\"#27b8a5\"/><g fill=\"none\" stroke=\"#135b68\" stroke-width=\"2\"><path d=\"M89 145L94 127M94 127L85 122M94 127L103 122M94 127L94 119M119 146L115 130M115 130L106 125M115 130L125 124M115 130L117 120\"/></g>\n<path d=\"M70 119Q59 119 56 135L45 162 65 177 79 168 65 157 83 133\" fill=\"#edac7d\"/><path d=\"M131 120Q143 116 147 130L156 150 174 135 184 147 158 170Q147 174 140 161L126 139\" fill=\"#edac7d\" transform=\"rotate(-30 132 122) \"/>\n<g transform=\"rotate(-30 132 122) translate(176 133) rotate(22)\"><path d=\"M-10 -25H10L12 10Q0 16 -12 10Z\" fill=\"#a8d7dc\"/><path d=\"M-9 -32H9L12 -25H-12Z\" fill=\"#e9f4e9\"/><path d=\"M-5 -23L-6 7\" stroke=\"#fff\" stroke-width=\"3\"/></g><ellipse cx=\"177\" cy=\"139\" rx=\"9\" ry=\"6\" fill=\"#edac7d\" transform=\"rotate(-30 132 122) \"/>\n<path d=\"M91 91L90 109Q101 119 114 105L114 88Z\" fill=\"#d68b66\"/>\n<path d=\"M72 50Q84 25 111 31Q137 33 137 60L132 83Q122 103 101 103Q77 100 71 77Z\" fill=\"#edac7d\"/><path d=\"M72 61Q65 49 71 37Q83 14 112 22Q139 26 142 47Q117 48 104 39Q95 55 72 61Z\" fill=\"#39283d\"/><path d=\"M75 48Q62 65 75 96L65 105Q48 74 64 41\" fill=\"#39283d\"/>\n<path d=\"M79 62Q88 56 97 61M111 59Q122 55 129 61\" fill=\"none\" stroke-width=\"4\"/><path d=\"M81 68Q90 62 99 68Q90 77 81 68M111 67Q121 60 130 66Q123 76 111 67\" fill=\"#fff4da\" stroke-width=\"1.7\"/><ellipse cx=\"93\" cy=\"68\" rx=\"3\" ry=\"4\" fill=\"#202538\"/><ellipse cx=\"123\" cy=\"67\" rx=\"3\" ry=\"4\" fill=\"#202538\"/><path d=\"M105 67L102 79 109 80M94 88Q108 94 120 84\" fill=\"none\" stroke=\"#863f48\" stroke-width=\"2.5\"/><circle cx=\"72\" cy=\"81\" r=\"5\" fill=\"#f9c45d\"/>\n<g transform=\"translate(134 40)\" stroke=\"#9f444b\" stroke-width=\"1.4\" fill=\"#ff786c\"><ellipse cy=\"-7\" rx=\"5\" ry=\"8\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(72)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(144)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(216)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(288)\"/><circle r=\"4\" fill=\"#ffda74\"/></g></g></g><g id=\"lenam15\"><g stroke=\"#202538\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"319\" rx=\"65\" ry=\"8\" fill=\"#182238\" opacity=\".15\" stroke=\"none\"/>\n<path d=\"M69 94Q52 66 66 35Q82 5 113 18Q145 21 148 61L143 111 123 126 78 117Z\" fill=\"#39283d\"/>\n<path d=\"M82 187L109 188 104 247 88 303 68 303 78 241Z\" fill=\"#d68b66\"/><path d=\"M109 188L136 183 133 244 147 302 127 306 109 247Z\" fill=\"#edac7d\"/>\n<path d=\"M69 297L89 298 89 310 66 320 49 316 52 307Z M126 300L147 296 151 308 170 314 165 321 129 319Z\" fill=\"#f5d9ad\"/><path d=\"M56 306L83 311M133 308L157 312\" fill=\"none\" stroke=\"#e46c59\" stroke-width=\"5\"/>\n<path d=\"M77 164Q106 158 135 166L141 198 114 206 103 187 97 206 68 199Z\" fill=\"#334d72\"/><path d=\"M70 182L138 179M110 170L109 189\" fill=\"none\" stroke=\"#6b91a6\" stroke-width=\"2\"/><path d=\"M73 198L96 204M116 203L139 197\" fill=\"none\" stroke=\"#ebd8b8\"/>\n<path d=\"M87 102L118 100 131 149 130 170Q104 181 77 165L79 143Z\" fill=\"#edac7d\"/>\n<path d=\"M82 107Q101 119 121 106L138 123 131 148Q103 159 78 147L68 120Z\" fill=\"#27b8a5\"/><g fill=\"none\" stroke=\"#135b68\" stroke-width=\"2\"><path d=\"M89 145L94 127M94 127L85 122M94 127L103 122M94 127L94 119M119 146L115 130M115 130L106 125M115 130L125 124M115 130L117 120\"/></g>\n<path d=\"M70 119Q59 119 56 135L45 162 65 177 79 168 65 157 83 133\" fill=\"#edac7d\"/><path d=\"M131 120Q143 116 147 130L156 150 174 135 184 147 158 170Q147 174 140 161L126 139\" fill=\"#edac7d\" transform=\"rotate(-15 132 122) \"/>\n<g transform=\"rotate(-15 132 122) translate(176 133) rotate(22)\"><path d=\"M-10 -25H10L12 10Q0 16 -12 10Z\" fill=\"#a8d7dc\"/><path d=\"M-9 -32H9L12 -25H-12Z\" fill=\"#e9f4e9\"/><path d=\"M-5 -23L-6 7\" stroke=\"#fff\" stroke-width=\"3\"/></g><ellipse cx=\"177\" cy=\"139\" rx=\"9\" ry=\"6\" fill=\"#edac7d\" transform=\"rotate(-15 132 122) \"/>\n<path d=\"M91 91L90 109Q101 119 114 105L114 88Z\" fill=\"#d68b66\"/>\n<path d=\"M72 50Q84 25 111 31Q137 33 137 60L132 83Q122 103 101 103Q77 100 71 77Z\" fill=\"#edac7d\"/><path d=\"M72 61Q65 49 71 37Q83 14 112 22Q139 26 142 47Q117 48 104 39Q95 55 72 61Z\" fill=\"#39283d\"/><path d=\"M75 48Q62 65 75 96L65 105Q48 74 64 41\" fill=\"#39283d\"/>\n<path d=\"M79 62Q88 56 97 61M111 59Q122 55 129 61\" fill=\"none\" stroke-width=\"4\"/><path d=\"M81 68Q90 62 99 68Q90 77 81 68M111 67Q121 60 130 66Q123 76 111 67\" fill=\"#fff4da\" stroke-width=\"1.7\"/><ellipse cx=\"93\" cy=\"68\" rx=\"3\" ry=\"4\" fill=\"#202538\"/><ellipse cx=\"123\" cy=\"67\" rx=\"3\" ry=\"4\" fill=\"#202538\"/><path d=\"M105 67L102 79 109 80M94 88Q108 94 120 84\" fill=\"none\" stroke=\"#863f48\" stroke-width=\"2.5\"/><circle cx=\"72\" cy=\"81\" r=\"5\" fill=\"#f9c45d\"/>\n<g transform=\"translate(134 40)\" stroke=\"#9f444b\" stroke-width=\"1.4\" fill=\"#ff786c\"><ellipse cy=\"-7\" rx=\"5\" ry=\"8\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(72)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(144)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(216)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(288)\"/><circle r=\"4\" fill=\"#ffda74\"/></g></g></g><g id=\"lenap15\"><g stroke=\"#202538\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"319\" rx=\"65\" ry=\"8\" fill=\"#182238\" opacity=\".15\" stroke=\"none\"/>\n<path d=\"M69 94Q52 66 66 35Q82 5 113 18Q145 21 148 61L143 111 123 126 78 117Z\" fill=\"#39283d\"/>\n<path d=\"M82 187L109 188 104 247 88 303 68 303 78 241Z\" fill=\"#d68b66\"/><path d=\"M109 188L136 183 133 244 147 302 127 306 109 247Z\" fill=\"#edac7d\"/>\n<path d=\"M69 297L89 298 89 310 66 320 49 316 52 307Z M126 300L147 296 151 308 170 314 165 321 129 319Z\" fill=\"#f5d9ad\"/><path d=\"M56 306L83 311M133 308L157 312\" fill=\"none\" stroke=\"#e46c59\" stroke-width=\"5\"/>\n<path d=\"M77 164Q106 158 135 166L141 198 114 206 103 187 97 206 68 199Z\" fill=\"#334d72\"/><path d=\"M70 182L138 179M110 170L109 189\" fill=\"none\" stroke=\"#6b91a6\" stroke-width=\"2\"/><path d=\"M73 198L96 204M116 203L139 197\" fill=\"none\" stroke=\"#ebd8b8\"/>\n<path d=\"M87 102L118 100 131 149 130 170Q104 181 77 165L79 143Z\" fill=\"#edac7d\"/>\n<path d=\"M82 107Q101 119 121 106L138 123 131 148Q103 159 78 147L68 120Z\" fill=\"#27b8a5\"/><g fill=\"none\" stroke=\"#135b68\" stroke-width=\"2\"><path d=\"M89 145L94 127M94 127L85 122M94 127L103 122M94 127L94 119M119 146L115 130M115 130L106 125M115 130L125 124M115 130L117 120\"/></g>\n<path d=\"M70 119Q59 119 56 135L45 162 65 177 79 168 65 157 83 133\" fill=\"#edac7d\"/><path d=\"M131 120Q143 116 147 130L156 150 174 135 184 147 158 170Q147 174 140 161L126 139\" fill=\"#edac7d\" transform=\"rotate(15 132 122) \"/>\n<g transform=\"rotate(15 132 122) translate(176 133) rotate(22)\"><path d=\"M-10 -25H10L12 10Q0 16 -12 10Z\" fill=\"#a8d7dc\"/><path d=\"M-9 -32H9L12 -25H-12Z\" fill=\"#e9f4e9\"/><path d=\"M-5 -23L-6 7\" stroke=\"#fff\" stroke-width=\"3\"/></g><ellipse cx=\"177\" cy=\"139\" rx=\"9\" ry=\"6\" fill=\"#edac7d\" transform=\"rotate(15 132 122) \"/>\n<path d=\"M91 91L90 109Q101 119 114 105L114 88Z\" fill=\"#d68b66\"/>\n<path d=\"M72 50Q84 25 111 31Q137 33 137 60L132 83Q122 103 101 103Q77 100 71 77Z\" fill=\"#edac7d\"/><path d=\"M72 61Q65 49 71 37Q83 14 112 22Q139 26 142 47Q117 48 104 39Q95 55 72 61Z\" fill=\"#39283d\"/><path d=\"M75 48Q62 65 75 96L65 105Q48 74 64 41\" fill=\"#39283d\"/>\n<path d=\"M79 62Q88 56 97 61M111 59Q122 55 129 61\" fill=\"none\" stroke-width=\"4\"/><path d=\"M81 68Q90 62 99 68Q90 77 81 68M111 67Q121 60 130 66Q123 76 111 67\" fill=\"#fff4da\" stroke-width=\"1.7\"/><ellipse cx=\"93\" cy=\"68\" rx=\"3\" ry=\"4\" fill=\"#202538\"/><ellipse cx=\"123\" cy=\"67\" rx=\"3\" ry=\"4\" fill=\"#202538\"/><path d=\"M105 67L102 79 109 80M94 88Q108 94 120 84\" fill=\"none\" stroke=\"#863f48\" stroke-width=\"2.5\"/><circle cx=\"72\" cy=\"81\" r=\"5\" fill=\"#f9c45d\"/>\n<g transform=\"translate(134 40)\" stroke=\"#9f444b\" stroke-width=\"1.4\" fill=\"#ff786c\"><ellipse cy=\"-7\" rx=\"5\" ry=\"8\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(72)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(144)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(216)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(288)\"/><circle r=\"4\" fill=\"#ffda74\"/></g></g></g><g id=\"lenap30\"><g stroke=\"#202538\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"319\" rx=\"65\" ry=\"8\" fill=\"#182238\" opacity=\".15\" stroke=\"none\"/>\n<path d=\"M69 94Q52 66 66 35Q82 5 113 18Q145 21 148 61L143 111 123 126 78 117Z\" fill=\"#39283d\"/>\n<path d=\"M82 187L109 188 104 247 88 303 68 303 78 241Z\" fill=\"#d68b66\"/><path d=\"M109 188L136 183 133 244 147 302 127 306 109 247Z\" fill=\"#edac7d\"/>\n<path d=\"M69 297L89 298 89 310 66 320 49 316 52 307Z M126 300L147 296 151 308 170 314 165 321 129 319Z\" fill=\"#f5d9ad\"/><path d=\"M56 306L83 311M133 308L157 312\" fill=\"none\" stroke=\"#e46c59\" stroke-width=\"5\"/>\n<path d=\"M77 164Q106 158 135 166L141 198 114 206 103 187 97 206 68 199Z\" fill=\"#334d72\"/><path d=\"M70 182L138 179M110 170L109 189\" fill=\"none\" stroke=\"#6b91a6\" stroke-width=\"2\"/><path d=\"M73 198L96 204M116 203L139 197\" fill=\"none\" stroke=\"#ebd8b8\"/>\n<path d=\"M87 102L118 100 131 149 130 170Q104 181 77 165L79 143Z\" fill=\"#edac7d\"/>\n<path d=\"M82 107Q101 119 121 106L138 123 131 148Q103 159 78 147L68 120Z\" fill=\"#27b8a5\"/><g fill=\"none\" stroke=\"#135b68\" stroke-width=\"2\"><path d=\"M89 145L94 127M94 127L85 122M94 127L103 122M94 127L94 119M119 146L115 130M115 130L106 125M115 130L125 124M115 130L117 120\"/></g>\n<path d=\"M70 119Q59 119 56 135L45 162 65 177 79 168 65 157 83 133\" fill=\"#edac7d\"/><path d=\"M131 120Q143 116 147 130L156 150 174 135 184 147 158 170Q147 174 140 161L126 139\" fill=\"#edac7d\" transform=\"rotate(30 132 122) \"/>\n<g transform=\"rotate(30 132 122) translate(176 133) rotate(22)\"><path d=\"M-10 -25H10L12 10Q0 16 -12 10Z\" fill=\"#a8d7dc\"/><path d=\"M-9 -32H9L12 -25H-12Z\" fill=\"#e9f4e9\"/><path d=\"M-5 -23L-6 7\" stroke=\"#fff\" stroke-width=\"3\"/></g><ellipse cx=\"177\" cy=\"139\" rx=\"9\" ry=\"6\" fill=\"#edac7d\" transform=\"rotate(30 132 122) \"/>\n<path d=\"M91 91L90 109Q101 119 114 105L114 88Z\" fill=\"#d68b66\"/>\n<path d=\"M72 50Q84 25 111 31Q137 33 137 60L132 83Q122 103 101 103Q77 100 71 77Z\" fill=\"#edac7d\"/><path d=\"M72 61Q65 49 71 37Q83 14 112 22Q139 26 142 47Q117 48 104 39Q95 55 72 61Z\" fill=\"#39283d\"/><path d=\"M75 48Q62 65 75 96L65 105Q48 74 64 41\" fill=\"#39283d\"/>\n<path d=\"M79 62Q88 56 97 61M111 59Q122 55 129 61\" fill=\"none\" stroke-width=\"4\"/><path d=\"M81 68Q90 62 99 68Q90 77 81 68M111 67Q121 60 130 66Q123 76 111 67\" fill=\"#fff4da\" stroke-width=\"1.7\"/><ellipse cx=\"93\" cy=\"68\" rx=\"3\" ry=\"4\" fill=\"#202538\"/><ellipse cx=\"123\" cy=\"67\" rx=\"3\" ry=\"4\" fill=\"#202538\"/><path d=\"M105 67L102 79 109 80M94 88Q108 94 120 84\" fill=\"none\" stroke=\"#863f48\" stroke-width=\"2.5\"/><circle cx=\"72\" cy=\"81\" r=\"5\" fill=\"#f9c45d\"/>\n<g transform=\"translate(134 40)\" stroke=\"#9f444b\" stroke-width=\"1.4\" fill=\"#ff786c\"><ellipse cy=\"-7\" rx=\"5\" ry=\"8\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(72)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(144)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(216)\"/><ellipse cy=\"-7\" rx=\"5\" ry=\"8\" transform=\"rotate(288)\"/><circle r=\"4\" fill=\"#ffda74\"/></g></g></g><g id=\"bg0\"><rect width=\"360\" height=\"420\" fill=\"url(#sky)\"/><circle cx=\"288\" cy=\"94\" r=\"44\" fill=\"#ffe3a3\"/><path d=\"M0 142Q90 130 170 145T360 142V273H0Z\" fill=\"#23b9b8\"/><path d=\"M0 190Q68 184 136 191T360 184M0 220Q90 214 180 220T360 215\" fill=\"none\" stroke=\"#99efe0\" stroke-width=\"3\"/><path d=\"M0 245L360 220V302L0 331Z\" fill=\"#f5d49c\"/><path d=\"M0 324L360 270V420H0Z\" fill=\"#4a5269\"/><path d=\"M0 366L360 309\" stroke=\"#f5d38c\" stroke-width=\"5\" stroke-dasharray=\"30 24\"/><path d=\"M0 316L360 262\" stroke=\"#f7eee1\" stroke-width=\"6\"/><rect x=\"0\" y=\"70\" width=\"28\" height=\"77\" rx=\"2\" fill=\"#e6a18b\"/><path d=\"M5 80h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M5 95h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M5 110h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M5 125h17\" stroke=\"#516781\" stroke-width=\"4\"/><rect x=\"31\" y=\"35\" width=\"28\" height=\"112\" rx=\"2\" fill=\"#edc3a2\"/><path d=\"M36 45h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M36 60h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M36 75h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M36 90h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M36 105h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M36 120h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M36 135h17\" stroke=\"#516781\" stroke-width=\"4\"/><rect x=\"62\" y=\"55\" width=\"28\" height=\"92\" rx=\"2\" fill=\"#81a6b0\"/><path d=\"M67 65h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M67 80h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M67 95h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M67 110h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M67 125h17\" stroke=\"#516781\" stroke-width=\"4\"/><rect x=\"93\" y=\"12\" width=\"28\" height=\"135\" rx=\"2\" fill=\"#e6a18b\"/><path d=\"M98 22h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M98 37h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M98 52h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M98 67h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M98 82h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M98 97h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M98 112h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M98 127h17\" stroke=\"#516781\" stroke-width=\"4\"/><rect x=\"124\" y=\"67\" width=\"28\" height=\"80\" rx=\"2\" fill=\"#edc3a2\"/><path d=\"M129 77h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M129 92h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M129 107h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M129 122h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M129 137h17\" stroke=\"#516781\" stroke-width=\"4\"/><rect x=\"155\" y=\"30\" width=\"28\" height=\"117\" rx=\"2\" fill=\"#81a6b0\"/><path d=\"M160 40h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M160 55h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M160 70h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M160 85h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M160 100h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M160 115h17\" stroke=\"#516781\" stroke-width=\"4\"/><path d=\"M160 130h17\" stroke=\"#516781\" stroke-width=\"4\"/><use href=\"#palm\" xlink:href=\"#palm\" transform=\"translate(40 141) scale(0.95)\"/><use href=\"#palm\" xlink:href=\"#palm\" transform=\"translate(315 104) scale(1.0)\"/></g><g id=\"bg1\"><rect width=\"360\" height=\"420\" fill=\"#77d2d7\"/><circle cx=\"304\" cy=\"111\" r=\"42\" fill=\"#ffe4a0\"/><path d=\"M0 225H360V420H0Z\" fill=\"#737687\"/><path d=\"M0 0H360V77L0 160Z\" fill=\"#444761\"/><path d=\"M0 78L360 24V45L0 125Z\" fill=\"#71758a\"/><path d=\"M23 110L60 102 60 276H23Z M311 43L344 38V276H311Z\" fill=\"#5b6176\"/><path d=\"M68 154H282V298H68Z\" fill=\"#a67b69\" stroke=\"#33354b\" stroke-width=\"4\"/><path d=\"M85 180H264V294H85Z\" fill=\"#313c50\"/><path d=\"M88 186H261M88 200H261M88 214H261\" stroke=\"#62677b\" stroke-width=\"4\"/><rect x=\"96\" y=\"128\" width=\"158\" height=\"36\" rx=\"4\" fill=\"#24354a\"/><text x=\"175\" y=\"151\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#72f5d5\">RICO'S GARAGE</text><path d=\"M0 330L360 286M0 380L360 336\" stroke=\"#93939e\" stroke-width=\"2\"/><g fill=\"#d86a51\" stroke=\"#33354b\" stroke-width=\"2\"><rect x=\"14\" y=\"268\" width=\"36\" height=\"48\" rx=\"5\"/><path d=\"M14 280H50M14 303H50\"/></g></g><g id=\"bg2\"><rect width=\"360\" height=\"420\" fill=\"#282b46\"/><path d=\"M0 0H360L253 120H105Z\" fill=\"#383a59\"/><path d=\"M0 0L105 120V288L0 420Z\" fill=\"#44425c\"/><path d=\"M360 0L253 120V288L360 420Z\" fill=\"#33354d\"/><path d=\"M105 120H253V288H105Z\" fill=\"#242e44\"/><path d=\"M0 420L105 288H253L360 420Z\" fill=\"#50536d\"/><path d=\"M0 420L130 288M360 420L230 288M180 420V288\" stroke=\"#c6a579\" stroke-width=\"3\" stroke-dasharray=\"22 11\"/><path d=\"M20 39H340M64 83H296M120 115H240\" stroke=\"#fa62b3\" stroke-width=\"6\"/><path d=\"M10 58H350M78 104H282\" stroke=\"#a84e8b\" stroke-width=\"2\"/><rect x=\"15\" y=\"112\" width=\"36\" height=\"225\" fill=\"#686075\"/><rect x=\"309\" y=\"112\" width=\"36\" height=\"225\" fill=\"#686075\"/><path d=\"M15 250H51M309 250H345\" stroke=\"#e8b85b\" stroke-width=\"24\"/><rect x=\"110\" y=\"140\" width=\"140\" height=\"42\" rx=\"5\" fill=\"#161d34\" stroke=\"#fb6fb8\" stroke-width=\"2\"/><text x=\"180\" y=\"157\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ffbfdf\">CASINO</text><text x=\"180\" y=\"173\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#77f4dd\">PARKING B2</text></g><g id=\"bg3\"><rect width=\"360\" height=\"420\" fill=\"url(#sunset)\"/><circle cx=\"270\" cy=\"138\" r=\"53\" fill=\"#ffdf8b\"/><rect y=\"200\" width=\"360\" height=\"220\" fill=\"#288eac\"/><path d=\"M0 228Q80 219 160 228T360 227M0 263Q90 253 180 263T360 258M0 315Q90 305 180 315T360 310\" fill=\"none\" stroke=\"#79d8d1\" stroke-width=\"3\"/><path d=\"M0 189L55 161 111 180 157 171 195 198H0Z\" fill=\"#65718a\"/><path d=\"M0 369L155 251 177 268 53 420H0Z M360 369L207 251 184 268 308 420H360Z\" fill=\"#434b65\" stroke=\"#26334a\" stroke-width=\"3\"/><path d=\"M5 360L155 245M355 360L207 245\" stroke=\"#f0c48a\" stroke-width=\"5\"/><path d=\"M18 367L155 260M341 366L207 260\" stroke=\"#e8e4c7\" stroke-width=\"3\" stroke-dasharray=\"16 12\"/><path d=\"M39 361V259L67 235V340M321 361V259L293 235V340\" fill=\"none\" stroke=\"#636b7e\" stroke-width=\"9\"/><path d=\"M39 259L155 245M321 259L207 245\" stroke=\"#626b7e\" stroke-width=\"3\"/><path d=\"M177 268L180 292 184 268\" fill=\"#e4a775\"/></g></defs>";const TIMELINE=[
+  {
+    "shot": 0,
+    "scene": 1,
+    "start": 0,
+    "end": 3.282,
+    "text": "Я проиграла машину за двенадцать секунд.",
+    "words": [
+      {
+        "word": "Я",
+        "start": 0.12,
+        "end": 0.39
+      },
+      {
+        "word": "проиграла",
+        "start": 0.39,
+        "end": 1.057
+      },
+      {
+        "word": "машину",
+        "start": 1.057,
+        "end": 1.579
+      },
+      {
+        "word": "за",
+        "start": 1.579,
+        "end": 1.85
+      },
+      {
+        "word": "двенадцать",
+        "start": 1.85,
+        "end": 2.56
+      },
+      {
+        "word": "секунд.",
+        "start": 2.56,
+        "end": 3.082
+      }
+    ]
+  },
+  {
+    "shot": 1,
+    "scene": 1,
+    "start": 3.282,
+    "end": 7.795,
+    "text": "Это был мой личный рекорд по принятию идиотских решений.",
+    "words": [
+      {
+        "word": "Это",
+        "start": 3.402,
+        "end": 3.745
+      },
+      {
+        "word": "был",
+        "start": 3.745,
+        "end": 4.089
+      },
+      {
+        "word": "мой",
+        "start": 4.089,
+        "end": 4.432
+      },
+      {
+        "word": "личный",
+        "start": 4.432,
+        "end": 4.952
+      },
+      {
+        "word": "рекорд",
+        "start": 4.952,
+        "end": 5.473
+      },
+      {
+        "word": "по",
+        "start": 5.473,
+        "end": 5.742
+      },
+      {
+        "word": "принятию",
+        "start": 5.742,
+        "end": 6.36
+      },
+      {
+        "word": "идиотских",
+        "start": 6.36,
+        "end": 7.024
+      },
+      {
+        "word": "решений.",
+        "start": 7.024,
+        "end": 7.595
+      }
+    ]
+  },
+  {
+    "shot": 2,
+    "scene": 1,
+    "start": 7.795,
+    "end": 12.718,
+    "text": "Без машины я могла попрощаться с работой в пляжном баре.",
+    "words": [
+      {
+        "word": "Без",
+        "start": 7.915,
+        "end": 8.271
+      },
+      {
+        "word": "машины",
+        "start": 8.271,
+        "end": 8.811
+      },
+      {
+        "word": "я",
+        "start": 8.811,
+        "end": 9.09
+      },
+      {
+        "word": "могла",
+        "start": 9.09,
+        "end": 9.574
+      },
+      {
+        "word": "попрощаться",
+        "start": 9.574,
+        "end": 10.351
+      },
+      {
+        "word": "с",
+        "start": 10.351,
+        "end": 10.631
+      },
+      {
+        "word": "работой",
+        "start": 10.631,
+        "end": 11.223
+      },
+      {
+        "word": "в",
+        "start": 11.223,
+        "end": 11.502
+      },
+      {
+        "word": "пляжном",
+        "start": 11.502,
+        "end": 12.095
+      },
+      {
+        "word": "баре.",
+        "start": 12.095,
+        "end": 12.518
+      }
+    ]
+  },
+  {
+    "shot": 3,
+    "scene": 1,
+    "start": 12.718,
+    "end": 16.0,
+    "text": "Поэтому в пятницу я решила отыграться.",
+    "words": [
+      {
+        "word": "Поэтому",
+        "start": 12.838,
+        "end": 13.419
+      },
+      {
+        "word": "в",
+        "start": 13.419,
+        "end": 13.694
+      },
+      {
+        "word": "пятницу",
+        "start": 13.694,
+        "end": 14.275
+      },
+      {
+        "word": "я",
+        "start": 14.275,
+        "end": 14.55
+      },
+      {
+        "word": "решила",
+        "start": 14.55,
+        "end": 15.08
+      },
+      {
+        "word": "отыграться.",
+        "start": 15.08,
+        "end": 15.8
+      }
+    ]
+  },
+  {
+    "shot": 4,
+    "scene": 2,
+    "start": 16,
+    "end": 20.577,
+    "text": "Я зашла к Рико, единственному механику, который ещё давал мне в долг.",
+    "words": [
+      {
+        "word": "Я",
+        "start": 16.12,
+        "end": 16.338
+      },
+      {
+        "word": "зашла",
+        "start": 16.338,
+        "end": 16.715
+      },
+      {
+        "word": "к",
+        "start": 16.715,
+        "end": 16.933
+      },
+      {
+        "word": "Рико,",
+        "start": 16.933,
+        "end": 17.263
+      },
+      {
+        "word": "единственному",
+        "start": 17.263,
+        "end": 17.933
+      },
+      {
+        "word": "механику,",
+        "start": 17.933,
+        "end": 18.434
+      },
+      {
+        "word": "который",
+        "start": 18.434,
+        "end": 18.896
+      },
+      {
+        "word": "ещё",
+        "start": 18.896,
+        "end": 19.173
+      },
+      {
+        "word": "давал",
+        "start": 19.173,
+        "end": 19.551
+      },
+      {
+        "word": "мне",
+        "start": 19.551,
+        "end": 19.829
+      },
+      {
+        "word": "в",
+        "start": 19.829,
+        "end": 20.047
+      },
+      {
+        "word": "долг.",
+        "start": 20.047,
+        "end": 20.377
+      }
+    ]
+  },
+  {
+    "shot": 5,
+    "scene": 2,
+    "start": 20.577,
+    "end": 24.5,
+    "text": "К гаражу подлетела тюнингованная тачка с приглашением на повторный заезд.",
+    "words": [
+      {
+        "word": "К",
+        "start": 20.697,
+        "end": 20.883
+      },
+      {
+        "word": "гаражу",
+        "start": 20.883,
+        "end": 21.244
+      },
+      {
+        "word": "подлетела",
+        "start": 21.244,
+        "end": 21.703
+      },
+      {
+        "word": "тюнингованная",
+        "start": 21.703,
+        "end": 22.276
+      },
+      {
+        "word": "тачка",
+        "start": 22.276,
+        "end": 22.599
+      },
+      {
+        "word": "с",
+        "start": 22.599,
+        "end": 22.785
+      },
+      {
+        "word": "приглашением",
+        "start": 22.785,
+        "end": 23.331
+      },
+      {
+        "word": "на",
+        "start": 23.331,
+        "end": 23.518
+      },
+      {
+        "word": "повторный",
+        "start": 23.518,
+        "end": 23.977
+      },
+      {
+        "word": "заезд.",
+        "start": 23.977,
+        "end": 24.3
+      }
+    ]
+  },
+  {
+    "shot": 6,
+    "scene": 2,
+    "start": 24.5,
+    "end": 29.404,
+    "text": "Винс разрешил мне гоняться на моей же машине, но только один последний раз.",
+    "words": [
+      {
+        "word": "Винс",
+        "start": 24.62,
+        "end": 24.95
+      },
+      {
+        "word": "разрешил",
+        "start": 24.95,
+        "end": 25.451
+      },
+      {
+        "word": "мне",
+        "start": 25.451,
+        "end": 25.729
+      },
+      {
+        "word": "гоняться",
+        "start": 25.729,
+        "end": 26.23
+      },
+      {
+        "word": "на",
+        "start": 26.23,
+        "end": 26.448
+      },
+      {
+        "word": "моей",
+        "start": 26.448,
+        "end": 26.779
+      },
+      {
+        "word": "же",
+        "start": 26.779,
+        "end": 26.997
+      },
+      {
+        "word": "машине,",
+        "start": 26.997,
+        "end": 27.418
+      },
+      {
+        "word": "но",
+        "start": 27.418,
+        "end": 27.636
+      },
+      {
+        "word": "только",
+        "start": 27.636,
+        "end": 28.058
+      },
+      {
+        "word": "один",
+        "start": 28.058,
+        "end": 28.388
+      },
+      {
+        "word": "последний",
+        "start": 28.388,
+        "end": 28.926
+      },
+      {
+        "word": "раз.",
+        "start": 28.926,
+        "end": 29.204
+      }
+    ]
+  },
+  {
+    "shot": 7,
+    "scene": 2,
+    "start": 29.404,
+    "end": 33.0,
+    "text": "Рико назвал это ловушкой, а я — выгодным предложением.",
+    "words": [
+      {
+        "word": "Рико",
+        "start": 29.524,
+        "end": 29.849
+      },
+      {
+        "word": "назвал",
+        "start": 29.849,
+        "end": 30.265
+      },
+      {
+        "word": "это",
+        "start": 30.265,
+        "end": 30.539
+      },
+      {
+        "word": "ловушкой,",
+        "start": 30.539,
+        "end": 31.032
+      },
+      {
+        "word": "а",
+        "start": 31.032,
+        "end": 31.247
+      },
+      {
+        "word": "я",
+        "start": 31.247,
+        "end": 31.462
+      },
+      {
+        "word": "—",
+        "start": 31.462,
+        "end": 31.677
+      },
+      {
+        "word": "выгодным",
+        "start": 31.677,
+        "end": 32.17
+      },
+      {
+        "word": "предложением.",
+        "start": 32.17,
+        "end": 32.8
+      }
+    ]
+  },
+  {
+    "shot": 8,
+    "scene": 3,
+    "start": 33,
+    "end": 36.333,
+    "text": "Под казино Винс внезапно вспомнил про обязательный взнос.",
+    "words": [
+      {
+        "word": "Под",
+        "start": 33.12,
+        "end": 33.372
+      },
+      {
+        "word": "казино",
+        "start": 33.372,
+        "end": 33.754
+      },
+      {
+        "word": "Винс",
+        "start": 33.754,
+        "end": 34.053
+      },
+      {
+        "word": "внезапно",
+        "start": 34.053,
+        "end": 34.507
+      },
+      {
+        "word": "вспомнил",
+        "start": 34.507,
+        "end": 34.961
+      },
+      {
+        "word": "про",
+        "start": 34.961,
+        "end": 35.212
+      },
+      {
+        "word": "обязательный",
+        "start": 35.212,
+        "end": 35.791
+      },
+      {
+        "word": "взнос.",
+        "start": 35.791,
+        "end": 36.133
+      }
+    ]
+  },
+  {
+    "shot": 9,
+    "scene": 3,
+    "start": 36.333,
+    "end": 41.333,
+    "text": "Настоящих денег у меня не было, зато в кармане лежала пачка фальшивых долларов.",
+    "words": [
+      {
+        "word": "Настоящих",
+        "start": 36.453,
+        "end": 36.971
+      },
+      {
+        "word": "денег",
+        "start": 36.971,
+        "end": 37.335
+      },
+      {
+        "word": "у",
+        "start": 37.335,
+        "end": 37.545
+      },
+      {
+        "word": "меня",
+        "start": 37.545,
+        "end": 37.863
+      },
+      {
+        "word": "не",
+        "start": 37.863,
+        "end": 38.073
+      },
+      {
+        "word": "было,",
+        "start": 38.073,
+        "end": 38.391
+      },
+      {
+        "word": "зато",
+        "start": 38.391,
+        "end": 38.709
+      },
+      {
+        "word": "в",
+        "start": 38.709,
+        "end": 38.919
+      },
+      {
+        "word": "кармане",
+        "start": 38.919,
+        "end": 39.364
+      },
+      {
+        "word": "лежала",
+        "start": 39.364,
+        "end": 39.77
+      },
+      {
+        "word": "пачка",
+        "start": 39.77,
+        "end": 40.134
+      },
+      {
+        "word": "фальшивых",
+        "start": 40.134,
+        "end": 40.651
+      },
+      {
+        "word": "долларов.",
+        "start": 40.651,
+        "end": 41.133
+      }
+    ]
+  },
+  {
+    "shot": 10,
+    "scene": 3,
+    "start": 41.333,
+    "end": 47.0,
+    "text": "Пока он любовался деньгами, в отражении шейкера я заметила, как его человек захлопнул мой багажник.",
+    "words": [
+      {
+        "word": "Пока",
+        "start": 41.453,
+        "end": 41.755
+      },
+      {
+        "word": "он",
+        "start": 41.755,
+        "end": 41.954
+      },
+      {
+        "word": "любовался",
+        "start": 41.954,
+        "end": 42.444
+      },
+      {
+        "word": "деньгами,",
+        "start": 42.444,
+        "end": 42.902
+      },
+      {
+        "word": "в",
+        "start": 42.902,
+        "end": 43.101
+      },
+      {
+        "word": "отражении",
+        "start": 43.101,
+        "end": 43.591
+      },
+      {
+        "word": "шейкера",
+        "start": 43.591,
+        "end": 44.013
+      },
+      {
+        "word": "я",
+        "start": 44.013,
+        "end": 44.212
+      },
+      {
+        "word": "заметила,",
+        "start": 44.212,
+        "end": 44.669
+      },
+      {
+        "word": "как",
+        "start": 44.669,
+        "end": 44.923
+      },
+      {
+        "word": "его",
+        "start": 44.923,
+        "end": 45.177
+      },
+      {
+        "word": "человек",
+        "start": 45.177,
+        "end": 45.599
+      },
+      {
+        "word": "захлопнул",
+        "start": 45.599,
+        "end": 46.089
+      },
+      {
+        "word": "мой",
+        "start": 46.089,
+        "end": 46.343
+      },
+      {
+        "word": "багажник.",
+        "start": 46.343,
+        "end": 46.8
+      }
+    ]
+  },
+  {
+    "shot": 11,
+    "scene": 3,
+    "start": 47.0,
+    "end": 50.0,
+    "text": "Я решила, что они просто проверяют машину.",
+    "words": [
+      {
+        "word": "Я",
+        "start": 47.12,
+        "end": 47.347
+      },
+      {
+        "word": "решила,",
+        "start": 47.347,
+        "end": 47.785
+      },
+      {
+        "word": "что",
+        "start": 47.785,
+        "end": 48.075
+      },
+      {
+        "word": "они",
+        "start": 48.075,
+        "end": 48.364
+      },
+      {
+        "word": "просто",
+        "start": 48.364,
+        "end": 48.802
+      },
+      {
+        "word": "проверяют",
+        "start": 48.802,
+        "end": 49.362
+      },
+      {
+        "word": "машину.",
+        "start": 49.362,
+        "end": 49.8
+      }
+    ]
+  },
+  {
+    "shot": 12,
+    "scene": 4,
+    "start": 50,
+    "end": 54.359,
+    "text": "Через пять минут мы уже неслись вдоль океана.",
+    "words": [
+      {
+        "word": "Через",
+        "start": 50.12,
+        "end": 50.657
+      },
+      {
+        "word": "пять",
+        "start": 50.657,
+        "end": 51.126
+      },
+      {
+        "word": "минут",
+        "start": 51.126,
+        "end": 51.663
+      },
+      {
+        "word": "мы",
+        "start": 51.663,
+        "end": 51.972
+      },
+      {
+        "word": "уже",
+        "start": 51.972,
+        "end": 52.367
+      },
+      {
+        "word": "неслись",
+        "start": 52.367,
+        "end": 53.024
+      },
+      {
+        "word": "вдоль",
+        "start": 53.024,
+        "end": 53.56
+      },
+      {
+        "word": "океана.",
+        "start": 53.56,
+        "end": 54.159
+      }
+    ]
+  },
+  {
+    "shot": 13,
+    "scene": 4,
+    "start": 54.359,
+    "end": 57.846,
+    "text": "Именно тогда Винс пересчитал мои деньги.",
+    "words": [
+      {
+        "word": "Именно",
+        "start": 54.479,
+        "end": 55.035
+      },
+      {
+        "word": "тогда",
+        "start": 55.035,
+        "end": 55.533
+      },
+      {
+        "word": "Винс",
+        "start": 55.533,
+        "end": 55.969
+      },
+      {
+        "word": "пересчитал",
+        "start": 55.969,
+        "end": 56.724
+      },
+      {
+        "word": "мои",
+        "start": 56.724,
+        "end": 57.09
+      },
+      {
+        "word": "деньги.",
+        "start": 57.09,
+        "end": 57.646
+      }
+    ]
+  },
+  {
+    "shot": 14,
+    "scene": 4,
+    "start": 57.846,
+    "end": 63.077,
+    "text": "По рации он сообщил, что финиш теперь на разводном мосту.",
+    "words": [
+      {
+        "word": "По",
+        "start": 57.966,
+        "end": 58.273
+      },
+      {
+        "word": "рации",
+        "start": 58.273,
+        "end": 58.805
+      },
+      {
+        "word": "он",
+        "start": 58.805,
+        "end": 59.112
+      },
+      {
+        "word": "сообщил,",
+        "start": 59.112,
+        "end": 59.763
+      },
+      {
+        "word": "что",
+        "start": 59.763,
+        "end": 60.155
+      },
+      {
+        "word": "финиш",
+        "start": 60.155,
+        "end": 60.687
+      },
+      {
+        "word": "теперь",
+        "start": 60.687,
+        "end": 61.281
+      },
+      {
+        "word": "на",
+        "start": 61.281,
+        "end": 61.588
+      },
+      {
+        "word": "разводном",
+        "start": 61.588,
+        "end": 62.345
+      },
+      {
+        "word": "мосту.",
+        "start": 62.345,
+        "end": 62.877
+      }
+    ]
+  },
+  {
+    "shot": 15,
+    "scene": 4,
+    "start": 63.077,
+    "end": 67.0,
+    "text": "Рико побледнел: мост начинали поднимать в семь.",
+    "words": [
+      {
+        "word": "Рико",
+        "start": 63.197,
+        "end": 63.624
+      },
+      {
+        "word": "побледнел:",
+        "start": 63.624,
+        "end": 64.32
+      },
+      {
+        "word": "мост",
+        "start": 64.32,
+        "end": 64.747
+      },
+      {
+        "word": "начинали",
+        "start": 64.747,
+        "end": 65.395
+      },
+      {
+        "word": "поднимать",
+        "start": 65.395,
+        "end": 66.091
+      },
+      {
+        "word": "в",
+        "start": 66.091,
+        "end": 66.373
+      },
+      {
+        "word": "семь.",
+        "start": 66.373,
+        "end": 66.8
+      }
+    ]
+  },
+  {
+    "shot": 16,
+    "scene": 5,
+    "start": 67,
+    "end": 71.8,
+    "text": "На повороте сзади раздался такой грохот, будто я везла холодильник.",
+    "words": [
+      {
+        "word": "На",
+        "start": 67.12,
+        "end": 67.366
+      },
+      {
+        "word": "повороте",
+        "start": 67.366,
+        "end": 67.93
+      },
+      {
+        "word": "сзади",
+        "start": 67.93,
+        "end": 68.355
+      },
+      {
+        "word": "раздался",
+        "start": 68.355,
+        "end": 68.92
+      },
+      {
+        "word": "такой",
+        "start": 68.92,
+        "end": 69.345
+      },
+      {
+        "word": "грохот,",
+        "start": 69.345,
+        "end": 69.82
+      },
+      {
+        "word": "будто",
+        "start": 69.82,
+        "end": 70.246
+      },
+      {
+        "word": "я",
+        "start": 70.246,
+        "end": 70.491
+      },
+      {
+        "word": "везла",
+        "start": 70.491,
+        "end": 70.917
+      },
+      {
+        "word": "холодильник.",
+        "start": 70.917,
+        "end": 71.6
+      }
+    ]
+  },
+  {
+    "shot": 17,
+    "scene": 5,
+    "start": 71.8,
+    "end": 75.4,
+    "text": "Рико заставил меня остановиться и открыл багажник.",
+    "words": [
+      {
+        "word": "Рико",
+        "start": 71.92,
+        "end": 72.289
+      },
+      {
+        "word": "заставил",
+        "start": 72.289,
+        "end": 72.847
+      },
+      {
+        "word": "меня",
+        "start": 72.847,
+        "end": 73.216
+      },
+      {
+        "word": "остановиться",
+        "start": 73.216,
+        "end": 73.928
+      },
+      {
+        "word": "и",
+        "start": 73.928,
+        "end": 74.171
+      },
+      {
+        "word": "открыл",
+        "start": 74.171,
+        "end": 74.641
+      },
+      {
+        "word": "багажник.",
+        "start": 74.641,
+        "end": 75.2
+      }
+    ]
+  },
+  {
+    "shot": 18,
+    "scene": 5,
+    "start": 75.4,
+    "end": 79.4,
+    "text": "Внутри лежал чужой металлический чемодан с красной пломбой.",
+    "words": [
+      {
+        "word": "Внутри",
+        "start": 75.52,
+        "end": 75.969
+      },
+      {
+        "word": "лежал",
+        "start": 75.969,
+        "end": 76.372
+      },
+      {
+        "word": "чужой",
+        "start": 76.372,
+        "end": 76.775
+      },
+      {
+        "word": "металлический",
+        "start": 76.775,
+        "end": 77.489
+      },
+      {
+        "word": "чемодан",
+        "start": 77.489,
+        "end": 77.982
+      },
+      {
+        "word": "с",
+        "start": 77.982,
+        "end": 78.214
+      },
+      {
+        "word": "красной",
+        "start": 78.214,
+        "end": 78.707
+      },
+      {
+        "word": "пломбой.",
+        "start": 78.707,
+        "end": 79.2
+      }
+    ]
+  },
+  {
+    "shot": 19,
+    "scene": 5,
+    "start": 79.4,
+    "end": 85.0,
+    "text": "И тут я поняла, почему Винс так хотел вернуть меня за руль.",
+    "words": [
+      {
+        "word": "И",
+        "start": 79.52,
+        "end": 79.816
+      },
+      {
+        "word": "тут",
+        "start": 79.816,
+        "end": 80.194
+      },
+      {
+        "word": "я",
+        "start": 80.194,
+        "end": 80.491
+      },
+      {
+        "word": "поняла,",
+        "start": 80.491,
+        "end": 81.063
+      },
+      {
+        "word": "почему",
+        "start": 81.063,
+        "end": 81.636
+      },
+      {
+        "word": "Винс",
+        "start": 81.636,
+        "end": 82.086
+      },
+      {
+        "word": "так",
+        "start": 82.086,
+        "end": 82.463
+      },
+      {
+        "word": "хотел",
+        "start": 82.463,
+        "end": 82.977
+      },
+      {
+        "word": "вернуть",
+        "start": 82.977,
+        "end": 83.605
+      },
+      {
+        "word": "меня",
+        "start": 83.605,
+        "end": 84.055
+      },
+      {
+        "word": "за",
+        "start": 84.055,
+        "end": 84.351
+      },
+      {
+        "word": "руль.",
+        "start": 84.351,
+        "end": 84.8
+      }
+    ]
+  },
+  {
+    "shot": 20,
+    "scene": 6,
+    "start": 85,
+    "end": 89.875,
+    "text": "Мне оставалось либо бросить машину, либо рискнуть и добраться до финиша.",
+    "words": [
+      {
+        "word": "Мне",
+        "start": 85.12,
+        "end": 85.415
+      },
+      {
+        "word": "оставалось",
+        "start": 85.415,
+        "end": 86.023
+      },
+      {
+        "word": "либо",
+        "start": 86.023,
+        "end": 86.374
+      },
+      {
+        "word": "бросить",
+        "start": 86.374,
+        "end": 86.864
+      },
+      {
+        "word": "машину,",
+        "start": 86.864,
+        "end": 87.312
+      },
+      {
+        "word": "либо",
+        "start": 87.312,
+        "end": 87.663
+      },
+      {
+        "word": "рискнуть",
+        "start": 87.663,
+        "end": 88.194
+      },
+      {
+        "word": "и",
+        "start": 88.194,
+        "end": 88.426
+      },
+      {
+        "word": "добраться",
+        "start": 88.426,
+        "end": 88.996
+      },
+      {
+        "word": "до",
+        "start": 88.996,
+        "end": 89.228
+      },
+      {
+        "word": "финиша.",
+        "start": 89.228,
+        "end": 89.675
+      }
+    ]
+  },
+  {
+    "shot": 21,
+    "scene": 6,
+    "start": 89.875,
+    "end": 93.625,
+    "text": "Рико знал дорогу к мосту лучше любого гонщика.",
+    "words": [
+      {
+        "word": "Рико",
+        "start": 89.995,
+        "end": 90.381
+      },
+      {
+        "word": "знал",
+        "start": 90.381,
+        "end": 90.766
+      },
+      {
+        "word": "дорогу",
+        "start": 90.766,
+        "end": 91.258
+      },
+      {
+        "word": "к",
+        "start": 91.258,
+        "end": 91.512
+      },
+      {
+        "word": "мосту",
+        "start": 91.512,
+        "end": 91.953
+      },
+      {
+        "word": "лучше",
+        "start": 91.953,
+        "end": 92.394
+      },
+      {
+        "word": "любого",
+        "start": 92.394,
+        "end": 92.886
+      },
+      {
+        "word": "гонщика.",
+        "start": 92.886,
+        "end": 93.425
+      }
+    ]
+  },
+  {
+    "shot": 22,
+    "scene": 6,
+    "start": 93.625,
+    "end": 99.25,
+    "text": "Когда мы увидели первый полицейский маячок, я поняла, что это уже не соревнование.",
+    "words": [
+      {
+        "word": "Когда",
+        "start": 93.745,
+        "end": 94.159
+      },
+      {
+        "word": "мы",
+        "start": 94.159,
+        "end": 94.398
+      },
+      {
+        "word": "увидели",
+        "start": 94.398,
+        "end": 94.905
+      },
+      {
+        "word": "первый",
+        "start": 94.905,
+        "end": 95.367
+      },
+      {
+        "word": "полицейский",
+        "start": 95.367,
+        "end": 96.032
+      },
+      {
+        "word": "маячок,",
+        "start": 96.032,
+        "end": 96.494
+      },
+      {
+        "word": "я",
+        "start": 96.494,
+        "end": 96.734
+      },
+      {
+        "word": "поняла,",
+        "start": 96.734,
+        "end": 97.196
+      },
+      {
+        "word": "что",
+        "start": 97.196,
+        "end": 97.501
+      },
+      {
+        "word": "это",
+        "start": 97.501,
+        "end": 97.806
+      },
+      {
+        "word": "уже",
+        "start": 97.806,
+        "end": 98.11
+      },
+      {
+        "word": "не",
+        "start": 98.11,
+        "end": 98.349
+      },
+      {
+        "word": "соревнование.",
+        "start": 98.349,
+        "end": 99.05
+      }
+    ]
+  },
+  {
+    "shot": 23,
+    "scene": 6,
+    "start": 99.25,
+    "end": 103.0,
+    "text": "Но отступать было поздно — мост начал подниматься.",
+    "words": [
+      {
+        "word": "Но",
+        "start": 99.37,
+        "end": 99.616
+      },
+      {
+        "word": "отступать",
+        "start": 99.616,
+        "end": 100.222
+      },
+      {
+        "word": "было",
+        "start": 100.222,
+        "end": 100.595
+      },
+      {
+        "word": "поздно",
+        "start": 100.595,
+        "end": 101.071
+      },
+      {
+        "word": "—",
+        "start": 101.071,
+        "end": 101.317
+      },
+      {
+        "word": "мост",
+        "start": 101.317,
+        "end": 101.69
+      },
+      {
+        "word": "начал",
+        "start": 101.69,
+        "end": 102.116
+      },
+      {
+        "word": "подниматься.",
+        "start": 102.116,
+        "end": 102.8
+      }
+    ]
+  },
+  {
+    "shot": 24,
+    "scene": 7,
+    "start": 103,
+    "end": 105.488,
+    "text": "Я пересекла финиш первой.",
+    "words": [
+      {
+        "word": "Я",
+        "start": 103.12,
+        "end": 103.424
+      },
+      {
+        "word": "пересекла",
+        "start": 103.424,
+        "end": 104.173
+      },
+      {
+        "word": "финиш",
+        "start": 104.173,
+        "end": 104.7
+      },
+      {
+        "word": "первой.",
+        "start": 104.7,
+        "end": 105.288
+      }
+    ]
+  },
+  {
+    "shot": 25,
+    "scene": 7,
+    "start": 105.488,
+    "end": 110.049,
+    "text": "На одну прекрасную секунду мне показалось, что я победила.",
+    "words": [
+      {
+        "word": "На",
+        "start": 105.608,
+        "end": 105.877
+      },
+      {
+        "word": "одну",
+        "start": 105.877,
+        "end": 106.286
+      },
+      {
+        "word": "прекрасную",
+        "start": 106.286,
+        "end": 106.994
+      },
+      {
+        "word": "секунду",
+        "start": 106.994,
+        "end": 107.565
+      },
+      {
+        "word": "мне",
+        "start": 107.565,
+        "end": 107.909
+      },
+      {
+        "word": "показалось,",
+        "start": 107.909,
+        "end": 108.616
+      },
+      {
+        "word": "что",
+        "start": 108.616,
+        "end": 108.96
+      },
+      {
+        "word": "я",
+        "start": 108.96,
+        "end": 109.23
+      },
+      {
+        "word": "победила.",
+        "start": 109.23,
+        "end": 109.849
+      }
+    ]
+  },
+  {
+    "shot": 26,
+    "scene": 7,
+    "start": 110.049,
+    "end": 113.78,
+    "text": "Только вместо Винса меня встретил шериф Брукс.",
+    "words": [
+      {
+        "word": "Только",
+        "start": 110.169,
+        "end": 110.681
+      },
+      {
+        "word": "вместо",
+        "start": 110.681,
+        "end": 111.193
+      },
+      {
+        "word": "Винса",
+        "start": 111.193,
+        "end": 111.652
+      },
+      {
+        "word": "меня",
+        "start": 111.652,
+        "end": 112.054
+      },
+      {
+        "word": "встретил",
+        "start": 112.054,
+        "end": 112.662
+      },
+      {
+        "word": "шериф",
+        "start": 112.662,
+        "end": 113.121
+      },
+      {
+        "word": "Брукс.",
+        "start": 113.121,
+        "end": 113.58
+      }
+    ]
+  },
+  {
+    "shot": 27,
+    "scene": 7,
+    "start": 113.78,
+    "end": 120.0,
+    "text": "Он даже не посмотрел на машину и спросил: «Лена, а где второй чемодан?»",
+    "words": [
+      {
+        "word": "Он",
+        "start": 113.9,
+        "end": 114.197
+      },
+      {
+        "word": "даже",
+        "start": 114.197,
+        "end": 114.647
+      },
+      {
+        "word": "не",
+        "start": 114.647,
+        "end": 114.944
+      },
+      {
+        "word": "посмотрел",
+        "start": 114.944,
+        "end": 115.675
+      },
+      {
+        "word": "на",
+        "start": 115.675,
+        "end": 115.972
+      },
+      {
+        "word": "машину",
+        "start": 115.972,
+        "end": 116.546
+      },
+      {
+        "word": "и",
+        "start": 116.546,
+        "end": 116.843
+      },
+      {
+        "word": "спросил:",
+        "start": 116.843,
+        "end": 117.472
+      },
+      {
+        "word": "«Лена,",
+        "start": 117.472,
+        "end": 117.922
+      },
+      {
+        "word": "а",
+        "start": 117.922,
+        "end": 118.219
+      },
+      {
+        "word": "где",
+        "start": 118.219,
+        "end": 118.597
+      },
+      {
+        "word": "второй",
+        "start": 118.597,
+        "end": 119.171
+      },
+      {
+        "word": "чемодан?»",
+        "start": 119.171,
+        "end": 119.8
+      }
+    ]
+  }
+];const W=360,H=640, END=120;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,u)=>a+(b-a)*u, ease=u=>{u=clamp(u);return u*u*(3-2*u)}, esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[m]));
+const R=(x,y,w,h,f,r=0,s='none',sw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+const P=(d,f,s='none',w=1)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const E=(x,y,rx,ry,f,s='none',w=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+const T=(s,x,y,sz=16,f='#fff5de',weight=800,anchor='middle')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${f}" font-weight="${weight}" text-anchor="${anchor}">${esc(s)}</text>`;
+const G=(s,tr)=>`<g transform="${tr}">${s}</g>`;
+const U=(id,x,y,s=1)=>`<use href="#${id}" xlink:href="#${id}" transform="translate(${x} ${y}) scale(${s})"/>`;
+function actor(id,x,y,s,t,gesture=0,flip=false){let q=id;if(id==='lena'&&gesture){let a=Math.round(Math.sin(t*5)*gesture/15)*15;a=clamp(a,-30,30);if(a)q='lena'+(a<0?'m':'p')+Math.abs(a)}let bob=Math.sin(t*2.7+x*.03)*1.5;let body=U(q,-100,-320,1);if((id==='lena'||id==='rico')&&(t+x*.005)%3.4<.13){let yy=id==='lena'?68:72;body+=G(P(`M81 ${yy}h18m12 0h19`,'none','#202538',2.4),'translate(-100 -320)')}return G(body,`translate(${x} ${y+bob}) scale(${flip?-s:s} ${s}) rotate(${Math.sin(t*2+x)*.8})`)}
+function car(x,y,s,t,kind='orange',moving=false){let filter=kind==='purple'?'#purple':kind==='police'?'#police':'';let v=U('car',0,0,1);if(filter)v=`<g filter="url(${filter})">${v}</g>`;if(moving){for(let cx of [45,166])v+=G(P('M-7 0H7M0 -7V7','none','#344158',2),`translate(${cx} 81) rotate(${t*660})`)}if(kind==='police'){v+=R(74,5,50,10,'#252b40',3);v+=R(76,6,23,8,Math.floor(t*5)%2?'#ff5366':'#602a45',2)+R(101,6,21,8,Math.floor(t*5)%2?'#315875':'#65eaff',2)}return G(v,`translate(${x} ${y}) scale(${s})`)}
+function sign(text,x,y,w=190,f='#243349',accent='#65f0d7'){return R(x-w/2,y-23,w,38,f,6,accent,1.4)+T(text,x,y+1,13,accent)}
+function briefcase(x,y,s=1,angle=0){return G(P('M-24 -30v-10q0-5 5-5h38q5 0 5 5v10','none','#202538',6)+R(-68,-31,136,82,'#8796a2',8,'#202538',3)+R(-59,-23,118,65,'#536878',5,'#c7d4d4',2)+P('M-44 -23V42M44 -23V42','none','#a9b5b8',5)+R(-11,-28,22,18,'#e96660',2,'#242b40',2)+T('?',0,28,30,'#d7e5df'),`translate(${x} ${y}) rotate(${angle}) scale(${s})`)}
+function money(x,y,s=1,rot=0){let a='';for(let i=0;i<5;i++)a+=R(-47+i*2,-20-i*2,94,42,'#9cc7a0',2,'#253b3c',1.5);a+=E(3,-7,15,12,'#d9e3b2','#41665b',1)+T('$',3,-1,18,'#41665b')+R(-5,-28,12,43,'#e7dcb6',1);return G(a,`translate(${x} ${y}) rotate(${rot}) scale(${s})`)}
+function bg(n,t,move=0){let o=G(U('bg'+n,0,0),`scale(1 1.24)`);if(n===0||n===3){for(let i=0;i<5;i++){let x=((i*91-t*(move?70:5))%460+460)%460-50;o+=P(`M${x} ${218+i*13}q18 -2 39 0`,'none','#b7f4df',1.2)}if(n===0)for(let i=0;i<4;i++){let x=((i*130-t*(move?180:3))%480+480)%480-60;o+=P(`M${x} 405l55 -10`,'none','#f8e5b6',4)}}if(n===2){let op=.13+.09*Math.sin(t*7);o+=`<g opacity="${op}">${R(0,39,360,7,'#ff79be')}${R(0,104,360,7,'#ff79be')}${R(15,145,5,270,'#fa62b3')}</g>`}return o}
+function speedLines(t){let z='';for(let i=0;i<10;i++){let x=((i*103-t*290)%420+420)%420-30,y=328+(i*29)%170;z+=P(`M${x} ${y}l${20+(i%3)*15} -5`,'none','#fff6cf',1.8)}return `<g opacity=".55">${z}</g>`}
+function cockpit(t,look=false){let a=bg(0,t,1)+P('M0 245L48 132H312L360 245V512H0Z','#273549','#182339',5)+P('M20 250L65 148H295L340 250Z','#90d9df','#182339',4)+P('M20 250L65 148H295L340 250Z','url(#windglass)')+P('M0 390Q180 330 360 390V512H0Z','#343950','#172335',4);a+=G(actor('lena',0,0,1.1,t,0),'translate(94 495)')+G(actor('rico',0,0,1.1,t),'translate(262 495)');a+=E(98,402,37,37,'none','#273244',9)+P('M98 366V438M64 403H131','none','#273244',5)+E(98,402,7,7,'#d6bba0');a+=R(151,419,59,30,'#172335',4,'#71859a',2)+T(look?'18:59':'18:57',180,439,15,'#65f0d7');return a}
+function road(t,u,chase=false){let a=bg(0,t,1)+speedLines(t);let x=74+Math.sin(t*1.7)*15; a+=car(x,354+Math.sin(t*15)*1.7,1.06,t,'orange',true);a+=car(lerp(230,176,ease(u)),306,.64,t,'purple',true);if(chase)a+=car(-14+Math.sin(t)*8,436,.85,t,'police',true);return a}
+function bridge(t,u,raising=false){let a=bg(3,t); // replace bridge view with side elevation for the moving leaves
+ a=R(0,0,360,510,'url(#sunset)')+E(278,125,48,48,'#ffe19a')+R(0,211,360,300,'#288eac');for(let i=0;i<6;i++)a+=P(`M${(i*75+t*6)%420-30} ${240+i*37}q20 -4 45 0`,'none','#79d8d1',2);
+ a+=P('M0 210L35 192 82 204 130 185 177 212Z','#65718a');a+=R(0,338,95,21,'#454e67',0,'#26334a',2)+R(265,338,95,21,'#454e67',0,'#26334a',2);a+=R(73,359,20,110,'#66768c')+R(268,359,20,110,'#66768c');let ang=raising?lerp(0,28,ease(u)):0;a+=G(R(0,-9,91,20,'#434b65',0,'#26334a',2)+P('M0 -14H91M7 -9V-24M30 -9V-24M55 -9V-24M80 -9V-24','none','#f0c48a',3),`translate(88 342) rotate(${-ang})`)+G(R(-91,-9,91,20,'#434b65',0,'#26334a',2)+P('M-91 -14H0M-80 -9V-24M-55 -9V-24M-30 -9V-24M-7 -9V-24','none','#f0c48a',3),`translate(272 342) rotate(${ang})`);a+=car(lerp(-75,280,ease(clamp(u*2.6))),283,.55,t,'orange',true);return a}
+function shot(q,t,u){let a='',v=0;switch(q){
+case 0:a=road(t,u);a+=sign('САН-ЛАГУНА',180,125,220);a+=T('00:12',180,208,48,'#fff0bb');break;
+case 1:a=bg(0,t)+actor('lena',180,458,1.28,t,15)+sign('МИССИЯ ПРОВАЛЕНА',180,140,246,'#402638','#ff8c83');break;
+case 2:a=bg(0,t)+R(44,100,270,99,'#f2d2a7',4,'#253349',3)+R(36,96,286,23,'#f47c48',3)+T('BEACH BAR',180,154,26,'#263349')+P('M44 195H314','none','#263349',4)+actor('lena',160,475,1,t,15)+sign('РАБОТА ПОД УГРОЗОЙ',180,240,240);break;
+case 3:a=bg(0,t)+car(100,385,.85,t)+actor('lena',110,463,1.12,t,25)+sign('ПЯТНИЦА  •  18:40',180,110,220);break;
+case 4:a=bg(1,t)+car(140,365,.9,t)+actor('rico',235,471,.86,t)+actor('lena',lerp(-50,105,ease(u*2)),470,.95,t,10);break;
+case 5:a=bg(1,t)+actor('rico',65,460,.8,t)+actor('lena',132,465,.85,t,10)+car(lerp(390,151,ease(u*1.8)),385,.88,t,'purple',true)+sign('ПОВТОРНЫЙ ЗАЕЗД',180,246,220);break;
+case 6:a=bg(1,t)+car(80,354,1,t)+actor('vince',250,466,1.08,t)+actor('lena',103,466,1.08,t,25);a+=sign('ПОБЕДА = ТВОЯ МАШИНА',180,140,265);break;
+case 7:a=bg(1,t)+actor('rico',90,468,1.18,t)+actor('lena',257,468,1.18,t,30);a+=sign('НОВОЕ ЗАДАНИЕ',180,100,222)+T('ПОСЛЕДНИЙ ЗАЕЗД',180,149,18,'#ffdf8b');break;
+case 8:a=bg(2,t)+car(90,365,1,t)+actor('vince',255,475,1.14,t)+actor('lena',95,475,1.14,t,15)+sign('ВЗНОС ЗА УЧАСТИЕ',180,250,226);break;
+case 9:a=bg(2,t)+actor('lena',96,490,1.35,t,30)+actor('vince',270,490,1.25,t)+money(lerp(105,245,ease(u)),290,1.04,-8+Math.sin(t*3)*4);break;
+case 10:a=bg(2,t)+car(90,345,1.1,t)+actor('vince',255,463,.86,t);a+=G(P('M-46 -110H46L54 66Q0 90 -54 66Z','#a8d7dc','#202538',4)+P('M-41 -133H41L46 -110H-46Z','#e9f4e9','#202538',4)+P('M-29 -98V55','none','#fff',8)+`<g clip-path="url(#shakerclip)">${G(car(-60,10,.63,t)+actor('vince',36,36,.38,t),'scale(1 -1)')}</g>`+P('M-35 -37Q0 -56 32 -42','none','#fff',2),'translate(125 290) rotate(14)');a+=sign('ОТРАЖЕНИЕ',180,138,150);break;
+case 11:a=bg(2,t)+actor('lena',114,475,1.1,t,20)+actor('rico',244,475,1.08,t)+car(95,360,.95,t)+T(String(Math.max(1,3-Math.floor(u*3))),180,202,68,'#ffdc7f');break;
+case 12:a=road(t,u);a+=sign('СТАРТ!',180,166,135,'#173c42','#8df5be');break;
+case 13:a=bg(2,t)+actor('vince',180,482,1.36,t)+money(180,286,1.5,Math.sin(t*10)*5)+sign('ПЛАТЁЖ ОТКЛОНЁН',180,135,238,'#482b42','#ff8c83');break;
+case 14:a=cockpit(t);a+=sign('ФИНИШ ПЕРЕНЕСЁН',180,96,235)+T('РАЗВОДНОЙ МОСТ',180,126,17,'#ffe49a');break;
+case 15:a=cockpit(t,true);a+=sign('МОСТ  •  19:00',180,102,210,'#482b42','#ffb18e');break;
+case 16:a=road(t,u);a=G(a,`translate(${Math.sin(t*34)*3} ${Math.sin(t*28)*2})`)+sign('БАХ!',180,238,110,'#4e3145','#ffdb83');break;
+case 17:a=bg(0,t)+car(72,355,1.1,t)+P('M92 416L57 359 79 349 128 397Z','#f47c48','#202538',3)+actor('rico',73,466,1,t)+actor('lena',271,466,1,t,10);break;
+case 18:a=R(0,0,360,520,'#252d42')+P('M0 80L360 80 310 468 50 468Z','#3c495e','#748594',3)+P('M0 80L40 0H320L360 80Z','#f47c48','#202538',4)+briefcase(180,267,1.65+ease(u)*.15,-3)+sign('НЕИЗВЕСТНЫЙ ГРУЗ',180,426,258,'#422a42','#ffae8b');break;
+case 19:a=bg(0,t)+actor('lena',180,508,1.47,t,0)+G(briefcase(0,0,.53), 'translate(277 166)')+sign('ЭТО БЫЛА ЛОВУШКА',180,114,250,'#422a42','#ffae8b');break;
+case 20:a=bg(0,t)+car(84,355,1.03,t)+actor('lena',100,465,1.03,t,25)+actor('rico',263,465,1.03,t)+sign('ДО ФИНИША!',180,140,180);break;
+case 21:a=cockpit(t,true)+R(126,268,109,66,'#d2dabc',5,'#283549',3)+P('M136 312L164 287 192 309 223 280','none','#276b77',5)+E(223,280,4,4,'#f47c48');break;
+case 22:a=road(t,u,true)+sign('ПОЛИЦИЯ САН-ЛАГУНЫ',180,163,265,'#482b42','#ffb5a2');break;
+case 23:a=bridge(t,u,true)+sign('МОСТ ПОДНИМАЕТСЯ',180,174,257,'#482b42','#ffbe95');break;
+case 24:a=bridge(t,1,false)+car(155+ease(u)*65,375,.87,t,'orange',true)+P('M0 452H360','none','#fff0bb',6)+sign('ФИНИШ!',180,175,145);break;
+case 25:a=bg(3,t)+car(80,356,1.05,t)+actor('lena',166,474,1.15,t,30)+sign('ЗАДАНИЕ ВЫПОЛНЕНО',180,148,290,'#193d42','#a2ffac');break;
+case 26:a=bg(3,t)+car(137,364,.98,t,'police')+actor('sheriff',180,479,1.22,t)+sign('ШЕРИФ БРУКС',180,104,210);break;
+case 27:a=bg(3,t)+car(115,370,.95,t,'police')+actor('lena',78,478,.94,t)+actor('sheriff',242,478,1.14,t)+briefcase(174,414,.55);a+=sign('ВТОРОЙ ЧЕМОДАН?',180,128,245,'#422a42','#ffb18e');break;
+}return a}
+const keywords=/машин|секунд|ловушк|фальшив|багажник|мост|чемодан|шериф|финиш|поли|побед|взнос|деньг|руль/i;
+function captions(item,t){let arr=item.words,i=arr.findIndex(w=>t<w.end);if(i<0)i=arr.length-1;let groups=[],g=[];for(let j=0;j<arr.length;j++){if(g.length&&(g.length>=4||g.map(k=>arr[k].word).join(' ').length+arr[j].word.length>27)){groups.push(g);g=[]}g.push(j)}if(g.length)groups.push(g);let group=groups.find(g=>g.includes(i));let words=group.map(j=>arr[j].word);let line=words.join(' ');let size=Math.min(25,Math.floor(310/(line.length*.55)));let span=group.map(j=>`<tspan fill="${j===i?'#ffe174':keywords.test(arr[j].word)?'#7ee9d3':'#fff8e9'}">${esc(arr[j].word)}${j===group[group.length-1]?'':' '}</tspan>`).join('');return R(12,512,336,81,'#172437',11,'#516979',1)+T('ЛЕНА / РАССКАЗ',26,530,9,'#a5bac4',700,'start')+`<text xml:space="preserve" x="180" y="564" font-size="${size}" text-anchor="middle" font-weight="800">${span}</text>`}
+function frame(t){t=clamp(t,0,119.999);let item=TIMELINE.find(v=>t<v.end)||TIMELINE[27];let u=clamp((t-item.start)/(item.end-item.start));let q=item.shot;let stars=q>=27?5:q>=22?4:q>=13?2:0;let z=1+u*.026;let pic=shot(q,t,u);let scene=G(pic,`translate(180 250) scale(${z}) translate(-180 -250)`);let endFade=q===27?ease((t-119.25)/.7):0;
+ let content=R(0,0,W,H,'#162438')+`<g clip-path="url(#sceneclip)">${scene}</g>`+R(0,0,360,61,'url(#topshade)')+T('САН-ЛАГУНА',14,22,13,'#fff4d7',900,'start')+T('01 / ПОСЛЕДНИЙ ЗАЕЗД',14,37,8.5,'#c7e8e3',700,'start')+T('★'.repeat(stars)+'☆'.repeat(5-stars),346,26,17,stars?'#ffdb73':'#c4d2d8',900,'end')+captions(item,t)+T('СЦЕНА '+item.scene+' / 7',16,612,10,'#a4b9c9',700,'start')+T('ВЕРСИЯ БЕЗ ГОЛОСА',344,612,9,'#a4b9c9',700,'end')+R(14,624,332,3,'#33485c',2)+R(14,624,332*t/120,3,'#58d8c6',2);if(endFade>0)content+=`<g opacity="${endFade}">${R(0,0,360,640,'#111a29')}${T('ПРОДОЛЖЕНИЕ',180,306,25,'#ffe174')}${T('СЛЕДУЕТ…',180,338,25,'#ffe174')}</g>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 640" width="1080" height="1920" font-family="Arial,DejaVu Sans,sans-serif">${DEFS}<defs><clipPath id="sceneclip"><rect width="360" height="510"/></clipPath><clipPath id="shakerclip"><path d="M-42 -105H42L48 64Q0 80 -48 64Z"/></clipPath><linearGradient id="topshade" x2="0%" y2="100%"><stop stop-color="#152234" stop-opacity=".86"/><stop offset="1" stop-color="#152234" stop-opacity="0"/></linearGradient><linearGradient id="windglass" x2="0%" y2="100%"><stop stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="purple"><feColorMatrix type="hueRotate" values="250"/></filter><filter id="police"><feColorMatrix type="saturate" values="0"/></filter></defs>${content}</svg>`}
+window.frame=frame;
+let playing=false,now=0,last=0;const screen=document.querySelector('#screen'),seek=document.querySelector('#seek'),clock=document.querySelector('#clock'),play=document.querySelector('#play');function draw(){screen.innerHTML=frame(now);seek.value=now;clock.textContent=Math.floor(now/60)+':'+String(Math.floor(now%60)).padStart(2,'0')}function tick(ms){if(playing){if(last)now=Math.min(120,now+(ms-last)/1000);if(now>=120){playing=false;play.textContent='▶'}draw()}last=ms;requestAnimationFrame(tick)}play.onclick=()=>{if(now>=120)now=0;playing=!playing;play.textContent=playing?'Ⅱ':'▶';last=0};seek.oninput=()=>{now=+seek.value;draw()};draw();requestAnimationFrame(tick);</script></html>
