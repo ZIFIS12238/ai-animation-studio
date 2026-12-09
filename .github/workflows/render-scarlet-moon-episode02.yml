@@ -1,0 +1,65 @@
+name: Scarlet Moon — full episode 02
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/render-scarlet-moon-episode02.yml'
+      - 'engines/papermotion/examples/scarlet_moon/second*.ts'
+      - 'production/scarlet-moon/score02.py'
+permissions:
+  contents: read
+concurrency:
+  group: scarlet-moon-full-02
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: engines/papermotion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies and free render tools
+        run: |
+          npm install --global pnpm@11.1.3
+          pnpm install --frozen-lockfile
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-numpy python3-scipy fonts-dejavu-core fonts-liberation
+          pnpm exec playwright-core install --with-deps chromium
+      - name: Render 3600 frames in PaperMotion
+        run: pnpm render scarlet_moon_episode02
+      - name: Synthesize and mix original score and Foley
+        run: |
+          set -euo pipefail
+          mkdir -p delivery
+          /usr/bin/python3 ../../production/scarlet-moon/score02.py "$RUNNER_TEMP/scarlet-audio"
+          ffmpeg -v error -y -i "$RUNNER_TEMP/scarlet-audio/music.wav" -af 'loudnorm=I=-33:TP=-3:LRA=11' -ar 48000 delivery/music.flac
+          ffmpeg -v error -y -i "$RUNNER_TEMP/scarlet-audio/effects.wav" -af 'loudnorm=I=-30:TP=-3:LRA=11' -ar 48000 delivery/effects.flac
+          ffmpeg -v error -y -i delivery/music.flac -i delivery/effects.flac -filter_complex 'amix=inputs=2:normalize=0' -ar 48000 "$RUNNER_TEMP/combined.wav"
+          ffmpeg -hide_banner -i "$RUNNER_TEMP/combined.wav" -af 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json' -f null - 2> "$RUNNER_TEMP/norm.txt"
+          FILTER=$(/usr/bin/python3 -c 'import json,sys; s=open(sys.argv[1]).read(); d=json.loads(s[s.rfind("{"):s.rfind("}")+1]); print("loudnorm=I=-14:TP=-1.5:LRA=11:measured_I="+d["input_i"]+":measured_TP="+d["input_tp"]+":measured_LRA="+d["input_lra"]+":measured_thresh="+d["input_thresh"]+":offset="+d["target_offset"]+":linear=true")' "$RUNNER_TEMP/norm.txt")
+          ffmpeg -v error -y -i out/scarlet_moon_episode02.mp4 -i "$RUNNER_TEMP/combined.wav" -map 0:v:0 -map 1:a:0 -c:v copy -af "$FILTER" -ar 48000 -c:a aac -b:a 192k -t 120 -movflags +faststart delivery/Scarlet-Moon-02.mp4
+      - name: Validate full episode and extract scene previews
+        run: |
+          set -euo pipefail
+          film=delivery/Scarlet-Moon-02.mp4
+          ffprobe -v error -show_format -show_streams -of json "$film" > delivery/metadata.json
+          python3 -c 'import json; d=json.load(open("delivery/metadata.json")); v=next(s for s in d["streams"] if s["codec_type"]=="video"); a=next(s for s in d["streams"] if s["codec_type"]=="audio"); assert (v["width"],v["height"],v["r_frame_rate"],int(v["nb_frames"]))==(1080,1920,"30/1",3600); assert abs(float(d["format"]["duration"])-120)<.1; assert a["codec_name"]=="aac" and a["channels"]==2'
+          ffmpeg -v error -xerror -i "$film" -f null -
+          ffmpeg -hide_banner -i "$film" -vn -af ebur128=peak=true -f null - 2> delivery/loudness.txt
+          for sec in 2 10 18 28 38 44 48 62 72 87 102 116; do
+            ffmpeg -v error -y -ss "$sec" -i "$film" -frames:v 1 -vf scale=540:960 "delivery/scene-$sec.png"
+          done
+          cp ../../production/scarlet-moon/ART-BIBLE.md delivery/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scarlet-moon-episode02
+          path: engines/papermotion/delivery/
+          if-no-files-found: error
+          retention-days: 7
