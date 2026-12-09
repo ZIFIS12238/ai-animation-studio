@@ -1,0 +1,35 @@
+/** Approved episode 1 narrative, with shot-level dialogue timing for silent master.
+ * Voice recording will replace these provisional subtitle timings. */
+export const SHOTS=[
+ {a:0,b:5,id:'eye',speaker:'МИРА • МЫСЛИ',text:'В ту ночь я поняла, что самое страшное чудовище — то, которое ты не хочешь отпускать.'},
+ {a:5,b:9,id:'walk',speaker:'',text:''},
+ {a:9,b:14,id:'message',speaker:'ЮНА • СООБЩЕНИЕ',text:'Ты уже дома? Сегодня опять пропала девушка.'},
+ {a:14,b:18,id:'flowers',speaker:'',text:''},
+ {a:18,b:21,id:'renReveal',speaker:'РЭН',text:'Ты всё ещё любишь эти цветы?'},
+ {a:21,b:23,id:'miraTurn',speaker:'МИРА',text:'Мы знакомы?'},
+ {a:23,b:28,id:'two',speaker:'РЭН',text:'Ты действительно меня не помнишь.'},
+ {a:28,b:31,id:'miraAsk',speaker:'МИРА',text:'Откуда вы меня знаете?'},
+ {a:31,b:35,id:'pendant',speaker:'',text:''},
+ {a:35,b:38,id:'offer',speaker:'',text:''},
+ {a:38,b:40,id:'memory',speaker:'',text:''},
+ {a:40,b:45,id:'reflection',speaker:'РЭН',text:'Ты можешь уйти. Я не стану тебя удерживать.'},
+ {a:45,b:50,id:'warning',speaker:'ЭВЕЛИНА',text:'Не позволяй ему вернуть твои воспоминания.'},
+ {a:50,b:54,id:'passing',speaker:'',text:''},
+ {a:54,b:58,id:'lock',speaker:'',text:''},
+ {a:58,b:65,id:'home',speaker:'МИРА • МЫСЛИ',text:'Я боялась его. Но больше всего меня пугало то, что я хотела увидеть его снова.'},
+ {a:65,b:69,id:'corridor',speaker:'',text:''},
+ {a:69,b:72,id:'memories',speaker:'',text:''},
+ {a:72,b:77,id:'dream',speaker:'РЭН',text:'Ты сама попросила меня забыть тебя.'},
+ {a:77,b:81,id:'wake',speaker:'',text:''},
+ {a:81,b:84,id:'mark',speaker:'',text:''},
+ {a:84,b:87,id:'calls',speaker:'',text:''},
+ {a:87,b:97,id:'painting',speaker:'',text:''},
+ {a:97,b:101,id:'door',speaker:'РЭН',text:'Мира. Нам нужно поговорить.'},
+ {a:101,b:104,id:'peephole',speaker:'',text:''},
+ {a:104,b:108,id:'call',speaker:'ЮНА • ТЕЛЕФОН',text:'Мира, что бы ни случилось, не открывай ему!'},
+ {a:108,b:110.5,id:'question',speaker:'МИРА',text:'Откуда ты знаешь, что он здесь?'},
+ {a:110.5,b:114,id:'truth',speaker:'ЮНА • ТЕЛЕФОН',text:'Потому что настоящий Рэн сейчас стоит рядом со мной.'},
+ {a:114,b:118.8,id:'handle',speaker:'ГОЛОС МИРЫ ЗА ДВЕРЬЮ',text:'Открой. Я вспомнила, как мы умерли.'},
+ {a:118.8,b:120,id:'end',speaker:'',text:''}
+] as const;
+export type Shot=typeof SHOTS[number];
