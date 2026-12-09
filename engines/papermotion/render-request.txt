@@ -1,1 +1,2 @@
 adult_sitcom_apartment
+# revision 2: corrected medium-shot framing
