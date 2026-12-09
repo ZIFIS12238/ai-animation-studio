@@ -8,6 +8,16 @@ export type MakeStage = (canvas: HTMLCanvasElement, params: URLSearchParams) => 
  * (the player, the render scripts) without pulling in the scenes themselves. Register new ones here.
  */
 const HERE: Record<string, () => Promise<MakeStage>> = {
+  scarlet_moon_episode03: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'03'); },
+  scarlet_moon_episode04: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'04'); },
+  scarlet_moon_episode05: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'05'); },
+  scarlet_moon_episode06: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'06'); },
+  scarlet_moon_episode07: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'07'); },
+  scarlet_moon_episode08: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'08'); },
+  scarlet_moon_episode09: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'09'); },
+  scarlet_moon_episode10: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'10'); },
+  scarlet_moon_episode11: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'11'); },
+  scarlet_moon_episode12: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'12'); },
   scarlet_moon_episode02: async () => {
     const { ScarletMoonEpisode02 } = await import('./scarlet_moon/second');
     return canvas => new ScarletMoonEpisode02(canvas);
