@@ -8,6 +8,10 @@ export type MakeStage = (canvas: HTMLCanvasElement, params: URLSearchParams) => 
  * (the player, the render scripts) without pulling in the scenes themselves. Register new ones here.
  */
 const HERE: Record<string, () => Promise<MakeStage>> = {
+  san_laguna_drive: async () => {
+    const { SanLagunaDrive } = await import('./san_laguna_drive/main');
+    return canvas => new SanLagunaDrive(canvas);
+  },
   adult_sitcom_apartment: async () => {
     const { AdultSitcomScene } = await import('./adult_sitcom_apartment/main');
     return canvas => new AdultSitcomScene(canvas);
