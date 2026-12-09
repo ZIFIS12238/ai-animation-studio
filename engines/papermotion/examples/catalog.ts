@@ -8,6 +8,18 @@ export type MakeStage = (canvas: HTMLCanvasElement, params: URLSearchParams) => 
  * (the player, the render scripts) without pulling in the scenes themselves. Register new ones here.
  */
 const HERE: Record<string, () => Promise<MakeStage>> = {
+  scarlet_moon_episode13: async () => { const {ScarletMoonFinaleEpisode}=await import('./scarlet_moon/finale'); return canvas=>new ScarletMoonFinaleEpisode(canvas,'13'); },
+  scarlet_moon_episode14: async () => { const {ScarletMoonFinaleEpisode}=await import('./scarlet_moon/finale'); return canvas=>new ScarletMoonFinaleEpisode(canvas,'14'); },
+  scarlet_moon_episode15: async () => { const {ScarletMoonFinaleEpisode}=await import('./scarlet_moon/finale'); return canvas=>new ScarletMoonFinaleEpisode(canvas,'15'); },
+  scarlet_moon_episode16: async () => { const {ScarletMoonFinaleEpisode}=await import('./scarlet_moon/finale'); return canvas=>new ScarletMoonFinaleEpisode(canvas,'16'); },
+  scarlet_moon_episode17: async () => { const {ScarletMoonFinaleEpisode}=await import('./scarlet_moon/finale'); return canvas=>new ScarletMoonFinaleEpisode(canvas,'17'); },
+  scarlet_moon_episode18: async () => { const {ScarletMoonFinaleEpisode}=await import('./scarlet_moon/finale'); return canvas=>new ScarletMoonFinaleEpisode(canvas,'18'); },
+  scarlet_moon_episode19: async () => { const {ScarletMoonFinaleEpisode}=await import('./scarlet_moon/finale'); return canvas=>new ScarletMoonFinaleEpisode(canvas,'19'); },
+  scarlet_moon_episode20: async () => { const {ScarletMoonFinaleEpisode}=await import('./scarlet_moon/finale'); return canvas=>new ScarletMoonFinaleEpisode(canvas,'20'); },
+  scarlet_moon_episode21: async () => { const {ScarletMoonFinaleEpisode}=await import('./scarlet_moon/finale'); return canvas=>new ScarletMoonFinaleEpisode(canvas,'21'); },
+  scarlet_moon_episode22: async () => { const {ScarletMoonFinaleEpisode}=await import('./scarlet_moon/finale'); return canvas=>new ScarletMoonFinaleEpisode(canvas,'22'); },
+  scarlet_moon_episode23: async () => { const {ScarletMoonFinaleEpisode}=await import('./scarlet_moon/finale'); return canvas=>new ScarletMoonFinaleEpisode(canvas,'23'); },
+  scarlet_moon_episode24: async () => { const {ScarletMoonFinaleEpisode}=await import('./scarlet_moon/finale'); return canvas=>new ScarletMoonFinaleEpisode(canvas,'24'); },
   scarlet_moon_episode03: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'03'); },
   scarlet_moon_episode04: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'04'); },
   scarlet_moon_episode05: async () => { const {ScarletMoonSeasonEpisode}=await import('./scarlet_moon/season'); return canvas=>new ScarletMoonSeasonEpisode(canvas,'05'); },
