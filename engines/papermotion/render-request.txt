@@ -1,2 +1,2 @@
-adult_sitcom_apartment
-# revision 2: corrected medium-shot framing
+san_laguna_drive
+# 10 second seated driving pilot, 1080x1920, continuous IK
