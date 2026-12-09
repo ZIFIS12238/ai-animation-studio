@@ -1,0 +1,86 @@
+name: San-Laguna — render episode 01
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'production/san-laguna/episode-01/**'
+      - '.github/workflows/render-san-laguna.yml'
+permissions:
+  contents: read
+concurrency:
+  group: san-laguna-episode-01
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+        working-directory: production/san-laguna/episode-01
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check existing runner tools (no installations)
+        run: |
+          set -euo pipefail
+          command -v node
+          command -v python3
+          command -v ffmpeg
+          command -v ffprobe
+          python3 render-frames.py --check
+          ffmpeg -hide_banner -encoders > /tmp/san-laguna-encoders
+          grep -q libx264 /tmp/san-laguna-encoders
+      - name: Generate and render 3600 vector frames
+        run: |
+          set -euo pipefail
+          frames="$RUNNER_TEMP/san-laguna-frames"
+          mkdir -p delivery
+          node generate-frames.cjs "$frames"
+          pids=()
+          for start in 0 900 1800 2700; do
+            python3 render-frames.py "$frames" "$start" "$((start+900))" &
+            pids+=("$!")
+          done
+          result=0
+          for pid in "${pids[@]}"; do wait "$pid" || result=1; done
+          test "$result" = 0
+          printf "file '%s'\n" "$frames"/part-*.mp4 > "$frames/concat.txt"
+          ffmpeg -v error -y -f concat -safe 0 -i "$frames/concat.txt" -c copy -movflags +faststart "$RUNNER_TEMP/san-laguna-video.mp4"
+      - name: Recreate approved sound and mux
+        run: |
+          set -euo pipefail
+          video="$RUNNER_TEMP/san-laguna-video.mp4"
+          py=""
+          for candidate in python3 /usr/bin/python3; do
+            if "$candidate" -c 'import numpy, scipy' 2>/dev/null; then py="$candidate"; break; fi
+          done
+          if [[ -z "$py" ]]; then
+            echo 'Audio libraries are not preinstalled; no packages were installed. Silent visual render only.' | tee delivery/audio-status.txt
+            cp "$video" delivery/San-Laguna-01-silent.mp4
+          else
+            "$py" synthesize.py
+            ffmpeg -v error -y -i music-raw.wav -af 'loudnorm=I=-33:TP=-3:LRA=11' -ar 48000 delivery/music.flac
+            ffmpeg -v error -y -i effects-raw.wav -af 'loudnorm=I=-30:TP=-3:LRA=11' -ar 48000 delivery/effects.flac
+            ffmpeg -v error -y -i delivery/music.flac -i delivery/effects.flac -filter_complex 'amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11' -ar 48000 -c:a aac -b:a 192k "$RUNNER_TEMP/san-laguna-audio.m4a"
+            ffmpeg -v error -y -i "$video" -i "$RUNNER_TEMP/san-laguna-audio.m4a" -map 0:v:0 -map 1:a:0 -c copy -t 120 -movflags +faststart delivery/San-Laguna-01.mp4
+            echo 'Original procedural music and effects; no narrator.' > delivery/audio-status.txt
+          fi
+          cp ИСТОЧНИКИ.txt delivery/
+      - name: Verify export
+        run: |
+          set -euo pipefail
+          film="$(find delivery -maxdepth 1 -name '*.mp4' -print -quit)"
+          ffprobe -v error -show_streams -show_format -of json "$film" > delivery/metadata.json
+          python3 -c 'import json; d=json.load(open("delivery/metadata.json")); v=next(s for s in d["streams"] if s["codec_type"]=="video"); assert (v["width"],v["height"],v["r_frame_rate"],int(v["nb_frames"]))==(1080,1920,"30/1",3600); assert abs(float(d["format"]["duration"])-120)<0.1'
+          ffmpeg -v error -xerror -i "$film" -f null -
+          ffmpeg -v error -y -ss 1 -i "$film" -frames:v 1 delivery/preview.png
+          if [[ "$film" == *01.mp4 ]]; then
+            ffmpeg -hide_banner -i "$film" -vn -af ebur128=peak=true -f null - 2> delivery/loudness.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: san-laguna-episode-01
+          path: production/san-laguna/episode-01/delivery/
+          retention-days: 7
+          if-no-files-found: error
