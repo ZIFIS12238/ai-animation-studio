@@ -8,6 +8,10 @@ export type MakeStage = (canvas: HTMLCanvasElement, params: URLSearchParams) => 
  * (the player, the render scripts) without pulling in the scenes themselves. Register new ones here.
  */
 const HERE: Record<string, () => Promise<MakeStage>> = {
+  scarlet_moon: async () => {
+    const { ScarletMoonArtTest } = await import('./scarlet_moon/main');
+    return canvas => new ScarletMoonArtTest(canvas);
+  },
   san_laguna_episode01: async () => {
     const { SanLagunaEpisode01 } = await import('./san_laguna_episode01/main');
     return canvas => new SanLagunaEpisode01(canvas);
