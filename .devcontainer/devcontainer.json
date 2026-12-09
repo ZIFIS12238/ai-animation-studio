@@ -1,0 +1,30 @@
+{
+  "name": "AI Animation Studio • iPhone",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
+    }
+  },
+  "forwardPorts": [
+    5299
+  ],
+  "portsAttributes": {
+    "5299": {
+      "label": "AI Animation Studio",
+      "onAutoForward": "openPreview",
+      "protocol": "http"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/start-studio.sh install",
+  "postStartCommand": "bash .devcontainer/start-studio.sh start",
+  "waitFor": "postStartCommand",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "workbench.startupEditor": "none",
+        "git.autofetch": true
+      }
+    }
+  }
+}
